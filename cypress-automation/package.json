@@ -1,0 +1,22 @@
+{
+  "name": "cypress-automation",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "cypress run",
+    "test:open": "cypress open",
+    "test:simple": "cypress run --spec 'cypress/e2e/simple-test.cy.js'",
+    "test:auth-debug": "cypress run --spec 'cypress/e2e/auth-debug.cy.js'",
+    "test:login": "cypress run --spec 'cypress/e2e/login.cy.js'",
+    "test:appointments": "cypress run --spec 'cypress/e2e/appointments.cy.js'",
+    "test:individual": "cypress run --spec 'cypress/e2e/individual-appointments.cy.js'",
+    "test:all": "cypress run --spec 'cypress/e2e/*.cy.js'"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "cypress": "^15.0.0"
+  }
+}

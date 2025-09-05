@@ -1,0 +1,113 @@
+{
+  "user": {
+    "email": "michelle@pet.com",
+    "password": "Padrao01*"
+  },
+  "appointments": [
+    {
+      "petName": "Rex",
+      "petType": "Cachorro",
+      "petBreed": "Golden Retriever",
+      "reason": "Consulta de Rotina",
+      "notes": "Primeira consulta do Rex, verificar vacinas"
+    },
+    {
+      "petName": "Luna",
+      "petType": "Gato",
+      "petBreed": "Persa",
+      "reason": "Vacinação",
+      "notes": "Aplicar vacina tríplice felina"
+    },
+    {
+      "petName": "Thor",
+      "petType": "Cachorro",
+      "petBreed": "Husky Siberiano",
+      "reason": "Exame",
+      "notes": "Exame de sangue para verificar saúde geral"
+    },
+    {
+      "petName": "Mia",
+      "petType": "Gato",
+      "petBreed": "Siamês",
+      "reason": "Consulta de Rotina",
+      "notes": "Check-up anual, verificar peso e comportamento"
+    },
+    {
+      "petName": "Buddy",
+      "petType": "Cachorro",
+      "petBreed": "Labrador",
+      "reason": "Vacinação",
+      "notes": "Aplicar vacina antirrábica"
+    },
+    {
+      "petName": "Nina",
+      "petType": "Ave",
+      "petBreed": "Calopsita",
+      "reason": "Consulta de Rotina",
+      "notes": "Primeira consulta, verificar plumagem e comportamento"
+    },
+    {
+      "petName": "Max",
+      "petType": "Cachorro",
+      "petBreed": "Pastor Alemão",
+      "reason": "Exame",
+      "notes": "Exame cardiológico, verificar sopro no coração"
+    },
+    {
+      "petName": "Bella",
+      "petType": "Gato",
+      "petBreed": "Maine Coon",
+      "reason": "Cirurgia",
+      "notes": "Castração, preparar para cirurgia"
+    },
+    {
+      "petName": "Rocky",
+      "petType": "Cachorro",
+      "petBreed": "Bulldog Francês",
+      "reason": "Consulta de Rotina",
+      "notes": "Verificar problemas respiratórios"
+    },
+    {
+      "petName": "Simba",
+      "petType": "Gato",
+      "petBreed": "Munchkin",
+      "reason": "Vacinação",
+      "notes": "Aplicar vacina quádrupla felina"
+    },
+    {
+      "petName": "Daisy",
+      "petType": "Cachorro",
+      "petBreed": "Poodle",
+      "reason": "Exame",
+      "notes": "Exame oftalmológico, verificar catarata"
+    },
+    {
+      "petName": "Felix",
+      "petType": "Gato",
+      "petBreed": "Ragdoll",
+      "reason": "Consulta de Rotina",
+      "notes": "Check-up semestral, verificar peso"
+    },
+    {
+      "petName": "Charlie",
+      "petType": "Cachorro",
+      "petBreed": "Beagle",
+      "reason": "Emergência",
+      "notes": "Possível fratura na pata traseira"
+    },
+    {
+      "petName": "Zoe",
+      "petType": "Gato",
+      "petBreed": "Abissínio",
+      "reason": "Vacinação",
+      "notes": "Aplicar vacina contra FIV/FeLV"
+    },
+    {
+      "petName": "Toby",
+      "petType": "Cachorro",
+      "petBreed": "Border Collie",
+      "reason": "Consulta de Rotina",
+      "notes": "Verificar comportamento e treinamento"
+    }
+  ]
+}
