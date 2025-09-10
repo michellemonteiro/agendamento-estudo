@@ -117,7 +117,7 @@ Cypress.Commands.add('generateRandomTime', () => {
 })
 
 // Comando para criar agendamento com data específica
-Cypress.Commands.add('createAppointmentWithDate', (appointmentData, daysFromNow, time) => {
+Cypress.Commands.add('createAppointmentWithDate', (appointmentData, daysFromNow) => {
   // Gerar data futura
   const futureDate = new Date()
   futureDate.setDate(futureDate.getDate() + daysFromNow)
@@ -139,11 +139,48 @@ Cypress.Commands.add('createAppointmentWithDate', (appointmentData, daysFromNow,
   // Selecionar data
   cy.get('input[id="appointment_date"]').clear().type(date)
   
-  // Aguardar carregamento dos horários disponíveis
-  cy.wait(1000)
+  // Aguardar carregamento dos horários disponíveis - aumentando o tempo de espera
+  cy.wait(5000)
   
-  // Selecionar horário
-  cy.get('select[id="appointment_time"]').select(time)
+  // Verificar se o select de horário está habilitado antes de selecionar
+  cy.get('select[id="appointment_time"]').should('not.be.disabled', { timeout: 10000 })
+  
+  // Verificar se existem opções disponíveis
+  cy.get('select[id="appointment_time"] option').should('have.length.gt', 1, { timeout: 10000 })
+  
+  // Abordagem simplificada para selecionar um horário
+  cy.get('select[id="appointment_time"]').then($select => {
+    // Verificar se o select está habilitado
+    if (!$select.prop('disabled')) {
+      // Obter todas as opções disponíveis
+      const options = $select.find('option').filter((_, el) => {
+        return el.value && !el.disabled;
+      });
+      
+      // Se houver opções disponíveis, selecionar a primeira
+      if (options.length > 0) {
+        const timeValue = options[0].value;
+        cy.log(`Selecionando horário disponível: ${timeValue}`);
+        cy.get('select[id="appointment_time"]').select(timeValue, { force: true });
+      } else {
+        // Se não houver opções, tentar selecionar qualquer opção com texto
+        cy.get('select[id="appointment_time"] option').then($allOptions => {
+          const anyOption = $allOptions.filter((_, el) => el.textContent.trim() !== '').first();
+          if (anyOption.length) {
+            const anyTimeValue = anyOption.val();
+            cy.log(`Tentando selecionar qualquer horário: ${anyTimeValue}`);
+            cy.get('select[id="appointment_time"]').select(anyTimeValue, { force: true });
+          } else {
+            cy.log('Nenhum horário disponível encontrado');
+            throw new Error('Nenhum horário disponível encontrado');
+          }
+        });
+      }
+    } else {
+      cy.log('Select de horário está desabilitado');
+      throw new Error('Select de horário está desabilitado');
+    }
+  });
   
   // Selecionar motivo
   cy.get('select[id="reason"]').select(appointmentData.reason)

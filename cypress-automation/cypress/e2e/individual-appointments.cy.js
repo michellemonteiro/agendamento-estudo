@@ -17,7 +17,7 @@ describe('Individual Appointment Tests', () => {
       notes: 'Primeira consulta do Rex, verificar vacinas'
     }
     
-    cy.createAppointmentWithDate(appointment, 1, '08:00')
+    cy.createAppointmentWithDate(appointment, 1)
     cy.verifyAppointmentCreated('Rex')
   })
 
@@ -31,7 +31,7 @@ describe('Individual Appointment Tests', () => {
       notes: 'Aplicar vacina tríplice felina'
     }
     
-    cy.createAppointmentWithDate(appointment, 2, '09:00')
+    cy.createAppointmentWithDate(appointment, 2)
     cy.verifyAppointmentCreated('Luna')
   })
 
@@ -45,7 +45,7 @@ describe('Individual Appointment Tests', () => {
       notes: 'Exame de sangue para verificar saúde geral'
     }
     
-    cy.createAppointmentWithDate(appointment, 3, '10:00')
+    cy.createAppointmentWithDate(appointment, 3)
     cy.verifyAppointmentCreated('Thor')
   })
 
@@ -59,7 +59,7 @@ describe('Individual Appointment Tests', () => {
       notes: 'Check-up anual, verificar peso e comportamento'
     }
     
-    cy.createAppointmentWithDate(appointment, 4, '11:00')
+    cy.createAppointmentWithDate(appointment, 4)
     cy.verifyAppointmentCreated('Mia')
   })
 
@@ -73,7 +73,7 @@ describe('Individual Appointment Tests', () => {
       notes: 'Aplicar vacina antirrábica'
     }
     
-    cy.createAppointmentWithDate(appointment, 5, '12:00')
+    cy.createAppointmentWithDate(appointment, 5)
     cy.verifyAppointmentCreated('Buddy')
   })
 
@@ -87,7 +87,7 @@ describe('Individual Appointment Tests', () => {
       notes: 'Primeira consulta, verificar plumagem e comportamento'
     }
     
-    cy.createAppointmentWithDate(appointment, 6, '13:00')
+    cy.createAppointmentWithDate(appointment, 6)
     cy.verifyAppointmentCreated('Nina')
   })
 
@@ -101,7 +101,7 @@ describe('Individual Appointment Tests', () => {
       notes: 'Exame cardiológico, verificar sopro no coração'
     }
     
-    cy.createAppointmentWithDate(appointment, 7, '14:00')
+    cy.createAppointmentWithDate(appointment, 7)
     cy.verifyAppointmentCreated('Max')
   })
 
@@ -115,7 +115,7 @@ describe('Individual Appointment Tests', () => {
       notes: 'Castração, preparar para cirurgia'
     }
     
-    cy.createAppointmentWithDate(appointment, 8, '15:00')
+    cy.createAppointmentWithDate(appointment, 8)
     cy.verifyAppointmentCreated('Bella')
   })
 
@@ -129,7 +129,7 @@ describe('Individual Appointment Tests', () => {
       notes: 'Verificar problemas respiratórios'
     }
     
-    cy.createAppointmentWithDate(appointment, 9, '16:00')
+    cy.createAppointmentWithDate(appointment, 9)
     cy.verifyAppointmentCreated('Rocky')
   })
 
@@ -143,7 +143,7 @@ describe('Individual Appointment Tests', () => {
       notes: 'Aplicar vacina quádrupla felina'
     }
     
-    cy.createAppointmentWithDate(appointment, 10, '17:00')
+    cy.createAppointmentWithDate(appointment, 10)
     cy.verifyAppointmentCreated('Simba')
   })
 
@@ -213,7 +213,7 @@ describe('Individual Appointment Tests', () => {
       notes: 'Verificar comportamento e treinamento'
     }
     
-    cy.createAppointmentWithDate(appointment, 15, '12:00')
+    cy.createAppointmentWithDate(appointment, 15)
     cy.verifyAppointmentCreated('Toby')
   })
 })

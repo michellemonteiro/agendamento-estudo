@@ -42,6 +42,15 @@ class AppointmentController {
       });
     } catch (error) {
       console.error('Erro ao criar agendamento:', error);
+      
+      // Verificar se é erro de constraint de horário duplicado
+      if (error.message && error.message.includes('duplicate key value violates unique constraint "idx_appointments_unique_time"')) {
+        return res.status(400).json({
+          success: false,
+          message: 'Este horário já está ocupado. Por favor, escolha outro horário disponível.'
+        });
+      }
+      
       res.status(500).json({
         success: false,
         message: 'Erro interno do servidor'
@@ -291,6 +300,15 @@ class AppointmentController {
       });
     } catch (error) {
       console.error('Erro ao atualizar agendamento:', error);
+      
+      // Verificar se é erro de constraint de horário duplicado
+      if (error.message && error.message.includes('duplicate key value violates unique constraint "idx_appointments_unique_time"')) {
+        return res.status(400).json({
+          success: false,
+          message: 'Este horário já está ocupado. Por favor, escolha outro horário disponível.'
+        });
+      }
+      
       res.status(500).json({
         success: false,
         message: 'Erro interno do servidor'

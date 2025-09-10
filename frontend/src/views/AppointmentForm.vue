@@ -93,6 +93,7 @@
                 :min="minDate"
                 class="input"
                 @change="loadAvailableTimes"
+                @input="loadAvailableTimes"
               />
             </div>
             
@@ -193,7 +194,7 @@
 </template>
 
 <script setup>
-import { ref, reactive, computed, onMounted } from 'vue'
+import { ref, reactive, computed, onMounted, watch } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { appointmentApi } from '@/services/api'
 import { format, addDays } from 'date-fns'
@@ -234,17 +235,38 @@ const loadAvailableTimes = async () => {
   try {
     loadingTimes.value = true
     console.log('Carregando horários para:', form.appointment_date)
+    
+    // Adicionando um pequeno atraso para garantir que a API tenha tempo de responder
+    await new Promise(resolve => setTimeout(resolve, 500))
+    
     const response = await appointmentApi.getAvailableTimes(form.appointment_date)
     console.log('Resposta da API:', response)
-    availableTimes.value = response.data.times || []
-    console.log('Horários disponíveis:', availableTimes.value)
+    
+    // Garantir que os horários sejam carregados corretamente
+    if (response.data && response.data.times && response.data.times.length > 0) {
+      availableTimes.value = response.data.times
+      console.log('Horários disponíveis:', availableTimes.value)
+    } else {
+      console.warn('Nenhum horário disponível retornado pela API')
+      availableTimes.value = []
+    }
   } catch (err) {
     console.error('Erro ao carregar horários:', err)
     availableTimes.value = []
   } finally {
-    loadingTimes.value = false
+    // Pequeno atraso antes de desativar o estado de carregamento
+    setTimeout(() => {
+      loadingTimes.value = false
+    }, 300)
   }
 }
+
+// Watcher para carregar horários quando a data mudar
+watch(() => form.appointment_date, (newDate) => {
+  if (newDate) {
+    loadAvailableTimes()
+  }
+})
 
 // Carregar dados para edição
 const loadAppointment = async (id) => {

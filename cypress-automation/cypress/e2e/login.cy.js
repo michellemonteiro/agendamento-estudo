@@ -29,8 +29,8 @@ describe('Login Tests', () => {
       // Submeter formulário
       cy.get('button[type="submit"]').should('be.visible').should('be.enabled').click()
       
-      // Aguardar redirecionamento
-      cy.wait(2000)
+      // Aguardar redirecionamento com tempo maior
+      cy.wait(5000)
       
       // Verificar se foi redirecionado para a página inicial
       cy.url().should('not.include', '/login')
