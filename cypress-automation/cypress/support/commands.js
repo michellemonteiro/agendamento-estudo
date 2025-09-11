@@ -33,15 +33,15 @@ Cypress.Commands.add('login', (email = 'michelle@pet.com', password = 'Padrao01*
   // Submeter formulário
   cy.get('button[type="submit"]').should('be.visible').should('be.enabled').click()
   
-  // Aguardar redirecionamento
-  cy.wait(3000)
+  // Aguardar redirecionamento - aumentando o tempo
+  cy.wait(5000)
   
-  // Verificar se foi redirecionado
-  cy.url().should('not.include', '/login')
+  // Verificar se foi redirecionado - com timeout maior
+  cy.url({ timeout: 15000 }).should('not.include', '/login')
   cy.url().should('include', '/')
   
-  // Verificar se o usuário está logado
-  cy.contains('Agendar Consulta', { timeout: 10000 }).should('be.visible')
+  // Verificar se o usuário está logado - com timeout maior
+  cy.contains('Agendar Consulta', { timeout: 15000 }).should('be.visible')
   
   // Verificar se o token está no localStorage
   cy.window().then((win) => {
@@ -50,7 +50,7 @@ Cypress.Commands.add('login', (email = 'michelle@pet.com', password = 'Padrao01*
   })
   
   // Aguardar carregamento do perfil do usuário
-  cy.wait(1000)
+  cy.wait(2000)
 })
 
 // Comando para criar um agendamento

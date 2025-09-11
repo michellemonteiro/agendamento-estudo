@@ -353,7 +353,10 @@ class Appointment {
     
     try {
       const result = await db.query(query, [date]);
-      const occupiedTimes = result.rows.map(row => row.appointment_time);
+      // Converter horários ocupados para o formato sem segundos para comparação
+      const occupiedTimes = result.rows.map(row => 
+        row.appointment_time.substring(0, 5) // Remove segundos (08:00:00 -> 08:00)
+      );
       
       // Retornar horários disponíveis
       return availableTimes.filter(time => !occupiedTimes.includes(time));

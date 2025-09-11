@@ -1,0 +1,138 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 0,
+    "pending": 0,
+    "failures": 1,
+    "start": "2025-09-11T20:14:32.959Z",
+    "end": "2025-09-11T20:16:08.652Z",
+    "duration": 95693,
+    "testsRegistered": 2,
+    "passPercent": 0,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 1,
+    "hasSkipped": true
+  },
+  "results": [
+    {
+      "uuid": "16bb47b3-1b64-407a-b448-7d2ccd0950fe",
+      "title": "",
+      "fullFile": "cypress/e2e/appointment-edit-debug.cy.js",
+      "file": "cypress/e2e/appointment-edit-debug.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "15b5af0e-3d5f-4a1a-82f8-5512a69777e9",
+          "title": "Debug - Página de Edição",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "deve testar carregamento direto da página de edição",
+              "fullTitle": "Debug - Página de Edição deve testar carregamento direto da página de edição",
+              "timedOut": null,
+              "duration": 31776,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 15000ms: expected 'http://localhost:5173/login' to not include '/login'\n\nBecause this error occurred during a `before each` hook we are skipping the remaining tests in the current suite: `Debug - Página de Edição`",
+                "estack": "AssertionError: Timed out retrying after 15000ms: expected 'http://localhost:5173/login' to not include '/login'\n\nBecause this error occurred during a `before each` hook we are skipping the remaining tests in the current suite: `Debug - Página de Edição`\n    at Context.eval (webpack://cypress-automation/./cypress/support/commands.js:40:29)\n    at wrapped (http://localhost:5173/__cypress/runner/cypress_runner.js:141610:43)",
+                "diff": null
+              },
+              "uuid": "470f5fd6-456d-4f12-a026-adaf08633f6c",
+              "parentUUID": "15b5af0e-3d5f-4a1a-82f8-5512a69777e9",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "deve testar navegação da lista para edição",
+              "fullTitle": "Debug - Página de Edição deve testar navegação da lista para edição",
+              "timedOut": null,
+              "duration": 0,
+              "state": "skipped",
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "",
+              "err": {},
+              "uuid": "4be30819-82ae-4598-b7e9-804cba8ec525",
+              "parentUUID": "15b5af0e-3d5f-4a1a-82f8-5512a69777e9",
+              "isHook": false,
+              "skipped": true
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "470f5fd6-456d-4f12-a026-adaf08633f6c"
+          ],
+          "pending": [],
+          "skipped": [
+            "4be30819-82ae-4598-b7e9-804cba8ec525"
+          ],
+          "duration": 31776,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": false
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true,
+        "timestamp": "mmddyyyy_HHMMss",
+        "reportTitle": "Relatório de Testes - Sistema de Agendamento Veterinário",
+        "reportPageTitle": "Testes E2E - Agendamento Veterinário",
+        "embeddedScreenshots": true,
+        "inlineAssets": true,
+        "saveAllAttempts": false,
+        "charts": true,
+        "code": false,
+        "autoOpen": false
+      },
+      "version": "6.2.0"
+    }
+  }
+}

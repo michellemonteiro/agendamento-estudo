@@ -281,7 +281,9 @@ class AppointmentController {
         const availableTimes = await Appointment.getAvailableTimes(date);
         
         // Se for o mesmo agendamento, incluir o horário atual
-        if (date === appointment.appointment_date && time === appointment.appointment_time) {
+        // Converter horário do banco para formato sem segundos para comparação
+        const currentTime = appointment.appointment_time.substring(0, 5);
+        if (date === appointment.appointment_date && time === currentTime) {
           availableTimes.push(time);
         }
         
