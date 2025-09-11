@@ -1,0 +1,113 @@
+================================================================================
+RELATÓRIO DE TESTES - SISTEMA DE AGENDAMENTO VETERINÁRIO
+================================================================================
+
+📊 ESTATÍSTICAS GERAIS:
+----------------------------------------
+Total de Testes: 146
+✅ Passou: 103
+❌ Falhou: 30
+⏸️  Pendente: 0
+⏭️  Pulado: 13
+⏱️  Duração: 15225399ms (15225.40s)
+📅 Data/Hora: 10/09/2025, 16:01:38
+
+🎯 Taxa de Sucesso: 70.55%
+
+📋 DETALHES DOS TESTES:
+----------------------------------------
+
+1. 
+   Duração: 0ms
+   Status: ❌ FALHOU
+
+2. 
+   Duração: 0ms
+   Status: ❌ FALHOU
+
+3. 
+   Duração: 0ms
+   Status: ❌ FALHOU
+
+4. 
+   Duração: 0ms
+   Status: ❌ FALHOU
+
+5. 
+   Duração: 0ms
+   Status: ❌ FALHOU
+
+6. 
+   Duração: 0ms
+   Status: ❌ FALHOU
+
+7. 
+   Duração: 0ms
+   Status: ❌ FALHOU
+
+8. 
+   Duração: 0ms
+   Status: ❌ FALHOU
+
+9. 
+   Duração: 0ms
+   Status: ❌ FALHOU
+
+10. 
+   Duração: 0ms
+   Status: ❌ FALHOU
+
+11. 
+   Duração: 0ms
+   Status: ❌ FALHOU
+
+12. 
+   Duração: 0ms
+   Status: ❌ FALHOU
+
+13. 
+   Duração: 0ms
+   Status: ❌ FALHOU
+
+14. 
+   Duração: 0ms
+   Status: ❌ FALHOU
+
+15. 
+   Duração: 0ms
+   Status: ❌ FALHOU
+
+16. 
+   Duração: 0ms
+   Status: ❌ FALHOU
+
+17. 
+   Duração: 0ms
+   Status: ❌ FALHOU
+
+18. 
+   Duração: 0ms
+   Status: ❌ FALHOU
+
+19. 
+   Duração: 0ms
+   Status: ❌ FALHOU
+
+20. 
+   Duração: 0ms
+   Status: ❌ FALHOU
+
+21. 
+   Duração: 0ms
+   Status: ❌ FALHOU
+
+================================================================================
+RESUMO FINAL
+================================================================================
+⚠️  30 TESTE(S) FALHARAM
+❌ Sistema precisa de correções
+🔧 Verifique os erros acima
+
+📊 Taxa de Sucesso: 70.55%
+⏱️  Tempo Total: 15225.40s
+📅 Gerado em: 10/09/2025, 16:01:38

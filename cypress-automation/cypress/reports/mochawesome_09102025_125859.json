@@ -1,0 +1,333 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 11,
+    "passes": 4,
+    "pending": 0,
+    "failures": 7,
+    "start": "2025-09-10T15:42:16.905Z",
+    "end": "2025-09-10T15:58:59.836Z",
+    "duration": 1002931,
+    "testsRegistered": 11,
+    "passPercent": 36.36363636363637,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "875336d8-1088-4699-b2bf-e5a3125c617b",
+      "title": "",
+      "fullFile": "cypress/e2e/profile.cy.js",
+      "file": "cypress/e2e/profile.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "e9872c4e-515e-42eb-955e-aaa987766293",
+          "title": "Página de Perfil do Usuário",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "deve carregar a página de perfil com sucesso",
+              "fullTitle": "Página de Perfil do Usuário deve carregar a página de perfil com sucesso",
+              "timedOut": null,
+              "duration": 26491,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "",
+              "err": {},
+              "uuid": "bd9271a5-489c-41cd-ac01-621a388387c0",
+              "parentUUID": "e9872c4e-515e-42eb-955e-aaa987766293",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "deve exibir as abas de navegação",
+              "fullTitle": "Página de Perfil do Usuário deve exibir as abas de navegação",
+              "timedOut": null,
+              "duration": 21417,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "",
+              "err": {},
+              "uuid": "e1a68009-1bbc-481c-8678-b7c841abf4e7",
+              "parentUUID": "e9872c4e-515e-42eb-955e-aaa987766293",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "deve permitir editar informações pessoais",
+              "fullTitle": "Página de Perfil do Usuário deve permitir editar informações pessoais",
+              "timedOut": null,
+              "duration": 24755,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "",
+              "err": {},
+              "uuid": "a21889bc-750b-4eb6-90e5-713a4bd866ce",
+              "parentUUID": "e9872c4e-515e-42eb-955e-aaa987766293",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "deve permitir alterar a senha",
+              "fullTitle": "Página de Perfil do Usuário deve permitir alterar a senha",
+              "timedOut": null,
+              "duration": 40905,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 10000ms: Expected to find content: 'Senha alterada com sucesso!' but never did.",
+                "estack": "AssertionError: Timed out retrying after 10000ms: Expected to find content: 'Senha alterada com sucesso!' but never did.\n    at Context.eval (webpack://cypress-automation/./cypress/e2e/profile.cy.js:73:67)",
+                "diff": null
+              },
+              "uuid": "733342d8-b8c5-4444-bd50-a4bf7d662e6e",
+              "parentUUID": "e9872c4e-515e-42eb-955e-aaa987766293",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "deve validar senhas que não coincidem",
+              "fullTitle": "Página de Perfil do Usuário deve validar senhas que não coincidem",
+              "timedOut": null,
+              "duration": 45642,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 10000ms: Expected to find content: 'As senhas não coincidem' but never did.",
+                "estack": "AssertionError: Timed out retrying after 10000ms: Expected to find content: 'As senhas não coincidem' but never did.\n    at Context.eval (webpack://cypress-automation/./cypress/e2e/profile.cy.js:94:43)",
+                "diff": null
+              },
+              "uuid": "4c84e44c-ed57-4a0f-bd41-d375b6b27abd",
+              "parentUUID": "e9872c4e-515e-42eb-955e-aaa987766293",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "deve exibir agendamentos na aba de agendamentos",
+              "fullTitle": "Página de Perfil do Usuário deve exibir agendamentos na aba de agendamentos",
+              "timedOut": null,
+              "duration": 40727,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "",
+              "err": {
+                "message": "TypeError: The following error originated from your application code, not from Cypress. It was caused by an unhandled promise rejection.\n\n  > $setup.appointments.slice is not a function\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n\nThis behavior is configurable, and you can choose to turn this off by listening to the `uncaught:exception` event.\n\nhttps://on.cypress.io/uncaught-exception-from-application",
+                "estack": "TypeError: The following error originated from your application code, not from Cypress. It was caused by an unhandled promise rejection.\n\n  > $setup.appointments.slice is not a function\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n\nThis behavior is configurable, and you can choose to turn this off by listening to the `uncaught:exception` event.\n\nhttps://on.cypress.io/uncaught-exception-from-application\n    at Proxy._sfc_render (http://localhost:5173/src/views/Profile.vue?t=1757518532038:621:117)\n    at renderComponentRoot (http://localhost:5173/node_modules/.vite/deps/chunk-6NWVO5JW.js?v=e7d7a832:8673:17)\n    at ReactiveEffect.componentUpdateFn [as fn] (http://localhost:5173/node_modules/.vite/deps/chunk-6NWVO5JW.js?v=e7d7a832:7557:26)\n    at ReactiveEffect.run (http://localhost:5173/node_modules/.vite/deps/chunk-6NWVO5JW.js?v=e7d7a832:505:19)\n    at ReactiveEffect.runIfDirty (http://localhost:5173/node_modules/.vite/deps/chunk-6NWVO5JW.js?v=e7d7a832:543:12)\n    at callWithErrorHandling (http://localhost:5173/node_modules/.vite/deps/chunk-6NWVO5JW.js?v=e7d7a832:2295:33)\n    at flushJobs (http://localhost:5173/node_modules/.vite/deps/chunk-6NWVO5JW.js?v=e7d7a832:2503:9)",
+                "diff": null
+              },
+              "uuid": "e53ea3c6-7e43-4409-b69f-7f11275fff5b",
+              "parentUUID": "e9872c4e-515e-42eb-955e-aaa987766293",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "deve permitir navegar para novo agendamento",
+              "fullTitle": "Página de Perfil do Usuário deve permitir navegar para novo agendamento",
+              "timedOut": null,
+              "duration": 46233,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "",
+              "err": {
+                "message": "TypeError: The following error originated from your application code, not from Cypress. It was caused by an unhandled promise rejection.\n\n  > $setup.appointments.slice is not a function\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n\nThis behavior is configurable, and you can choose to turn this off by listening to the `uncaught:exception` event.\n\nhttps://on.cypress.io/uncaught-exception-from-application",
+                "estack": "TypeError: The following error originated from your application code, not from Cypress. It was caused by an unhandled promise rejection.\n\n  > $setup.appointments.slice is not a function\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n\nThis behavior is configurable, and you can choose to turn this off by listening to the `uncaught:exception` event.\n\nhttps://on.cypress.io/uncaught-exception-from-application\n    at Proxy._sfc_render (http://localhost:5173/src/views/Profile.vue?t=1757518532038:621:117)\n    at renderComponentRoot (http://localhost:5173/node_modules/.vite/deps/chunk-6NWVO5JW.js?v=e7d7a832:8673:17)\n    at ReactiveEffect.componentUpdateFn [as fn] (http://localhost:5173/node_modules/.vite/deps/chunk-6NWVO5JW.js?v=e7d7a832:7557:26)\n    at ReactiveEffect.run (http://localhost:5173/node_modules/.vite/deps/chunk-6NWVO5JW.js?v=e7d7a832:505:19)\n    at ReactiveEffect.runIfDirty (http://localhost:5173/node_modules/.vite/deps/chunk-6NWVO5JW.js?v=e7d7a832:543:12)\n    at callWithErrorHandling (http://localhost:5173/node_modules/.vite/deps/chunk-6NWVO5JW.js?v=e7d7a832:2295:33)\n    at flushJobs (http://localhost:5173/node_modules/.vite/deps/chunk-6NWVO5JW.js?v=e7d7a832:2503:9)",
+                "diff": null
+              },
+              "uuid": "dc4d90e7-c6b9-40dc-b894-fd9259058a99",
+              "parentUUID": "e9872c4e-515e-42eb-955e-aaa987766293",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "deve permitir editar um agendamento existente",
+              "fullTitle": "Página de Perfil do Usuário deve permitir editar um agendamento existente",
+              "timedOut": null,
+              "duration": 32799,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "",
+              "err": {
+                "message": "TypeError: The following error originated from your application code, not from Cypress. It was caused by an unhandled promise rejection.\n\n  > $setup.appointments.slice is not a function\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n\nThis behavior is configurable, and you can choose to turn this off by listening to the `uncaught:exception` event.\n\nhttps://on.cypress.io/uncaught-exception-from-application",
+                "estack": "TypeError: The following error originated from your application code, not from Cypress. It was caused by an unhandled promise rejection.\n\n  > $setup.appointments.slice is not a function\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n\nThis behavior is configurable, and you can choose to turn this off by listening to the `uncaught:exception` event.\n\nhttps://on.cypress.io/uncaught-exception-from-application\n    at Proxy._sfc_render (http://localhost:5173/src/views/Profile.vue?t=1757518532038:621:117)\n    at renderComponentRoot (http://localhost:5173/node_modules/.vite/deps/chunk-6NWVO5JW.js?v=e7d7a832:8673:17)\n    at ReactiveEffect.componentUpdateFn [as fn] (http://localhost:5173/node_modules/.vite/deps/chunk-6NWVO5JW.js?v=e7d7a832:7557:26)\n    at ReactiveEffect.run (http://localhost:5173/node_modules/.vite/deps/chunk-6NWVO5JW.js?v=e7d7a832:505:19)\n    at ReactiveEffect.runIfDirty (http://localhost:5173/node_modules/.vite/deps/chunk-6NWVO5JW.js?v=e7d7a832:543:12)\n    at callWithErrorHandling (http://localhost:5173/node_modules/.vite/deps/chunk-6NWVO5JW.js?v=e7d7a832:2295:33)\n    at flushJobs (http://localhost:5173/node_modules/.vite/deps/chunk-6NWVO5JW.js?v=e7d7a832:2503:9)",
+                "diff": null
+              },
+              "uuid": "af809c61-20a3-4516-b9ce-f68802f9ce35",
+              "parentUUID": "e9872c4e-515e-42eb-955e-aaa987766293",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "deve exibir mensagens de erro para campos inválidos",
+              "fullTitle": "Página de Perfil do Usuário deve exibir mensagens de erro para campos inválidos",
+              "timedOut": null,
+              "duration": 46077,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "",
+              "err": {},
+              "uuid": "3dc066eb-a515-4d55-b8d1-6adb89c955d7",
+              "parentUUID": "e9872c4e-515e-42eb-955e-aaa987766293",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "deve permitir cancelar edições",
+              "fullTitle": "Página de Perfil do Usuário deve permitir cancelar edições",
+              "timedOut": null,
+              "duration": 73330,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 10000ms: expected '<input.w-full.px-3.py-2.border.border-gray-300.rounded-md.focus:outline-none.focus:ring-2.focus:ring-blue-500.focus:border-transparent>' to have value 'Michelle Monteiro', but the value was 'Michelle Monteiro Silva'",
+                "estack": "AssertionError: Timed out retrying after 10000ms: expected '<input.w-full.px-3.py-2.border.border-gray-300.rounded-md.focus:outline-none.focus:ring-2.focus:ring-blue-500.focus:border-transparent>' to have value 'Michelle Monteiro', but the value was 'Michelle Monteiro Silva'\n    at Context.eval (webpack://cypress-automation/./cypress/e2e/profile.cy.js:175:41)",
+                "diff": "- 'Michelle Monteiro Silva'\n+ 'Michelle Monteiro'\n"
+              },
+              "uuid": "64597b0c-f0df-451c-bdf4-1e0ec6133b3f",
+              "parentUUID": "e9872c4e-515e-42eb-955e-aaa987766293",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "deve ser responsivo em dispositivos móveis",
+              "fullTitle": "Página de Perfil do Usuário deve ser responsivo em dispositivos móveis",
+              "timedOut": null,
+              "duration": 39415,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "",
+              "err": {
+                "message": "CypressError: Timed out retrying after 10000ms: `cy.wait()` timed out waiting `10000ms` for the 1st response to the route: `loginRequest`. No response ever occurred.\n\nhttps://on.cypress.io/wait\n\nBecause this error occurred during a `before each` hook we are skipping the remaining tests in the current suite: `Página de Perfil do Usuário`",
+                "estack": "CypressError: Timed out retrying after 10000ms: `cy.wait()` timed out waiting `10000ms` for the 1st response to the route: `loginRequest`. No response ever occurred.\n\nhttps://on.cypress.io/wait\n\nBecause this error occurred during a `before each` hook we are skipping the remaining tests in the current suite: `Página de Perfil do Usuário`\n    at cypressErr (http://localhost:5173/__cypress/runner/cypress_runner.js:77664:18)\n    at Object.errByPath (http://localhost:5173/__cypress/runner/cypress_runner.js:77718:10)\n    at checkForXhr (http://localhost:5173/__cypress/runner/cypress_runner.js:138846:84)\n    at <unknown> (http://localhost:5173/__cypress/runner/cypress_runner.js:138872:28)\n    at tryCatcher (http://localhost:5173/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise.attempt.Promise.try (http://localhost:5173/__cypress/runner/cypress_runner.js:4285:29)\n    at whenStable (http://localhost:5173/__cypress/runner/cypress_runner.js:147282:68)\n    at <unknown> (http://localhost:5173/__cypress/runner/cypress_runner.js:147223:14)\n    at tryCatcher (http://localhost:5173/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise._settlePromiseFromHandler (http://localhost:5173/__cypress/runner/cypress_runner.js:1489:31)\n    at Promise._settlePromise (http://localhost:5173/__cypress/runner/cypress_runner.js:1546:18)\n    at Promise._settlePromise0 (http://localhost:5173/__cypress/runner/cypress_runner.js:1591:10)\n    at Promise._settlePromises (http://localhost:5173/__cypress/runner/cypress_runner.js:1671:18)\n    at Promise._fulfill (http://localhost:5173/__cypress/runner/cypress_runner.js:1615:18)\n    at <unknown> (http://localhost:5173/__cypress/runner/cypress_runner.js:5420:46)",
+                "diff": null
+              },
+              "uuid": "8eea2234-4f3b-45ec-8808-a081f29865cd",
+              "parentUUID": "e9872c4e-515e-42eb-955e-aaa987766293",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "bd9271a5-489c-41cd-ac01-621a388387c0",
+            "e1a68009-1bbc-481c-8678-b7c841abf4e7",
+            "a21889bc-750b-4eb6-90e5-713a4bd866ce",
+            "3dc066eb-a515-4d55-b8d1-6adb89c955d7"
+          ],
+          "failures": [
+            "733342d8-b8c5-4444-bd50-a4bf7d662e6e",
+            "4c84e44c-ed57-4a0f-bd41-d375b6b27abd",
+            "e53ea3c6-7e43-4409-b69f-7f11275fff5b",
+            "dc4d90e7-c6b9-40dc-b894-fd9259058a99",
+            "af809c61-20a3-4516-b9ce-f68802f9ce35",
+            "64597b0c-f0df-451c-bdf4-1e0ec6133b3f",
+            "8eea2234-4f3b-45ec-8808-a081f29865cd"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 437791,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": false
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true,
+        "timestamp": "mmddyyyy_HHMMss",
+        "reportTitle": "Relatório de Testes - Sistema de Agendamento Veterinário",
+        "reportPageTitle": "Testes E2E - Agendamento Veterinário",
+        "embeddedScreenshots": true,
+        "inlineAssets": true,
+        "saveAllAttempts": false,
+        "charts": true,
+        "code": false,
+        "autoOpen": false
+      },
+      "version": "6.2.0"
+    }
+  }
+}

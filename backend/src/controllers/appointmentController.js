@@ -94,15 +94,30 @@ class AppointmentController {
   async getUserAppointments(req, res) {
     try {
       const userId = req.user.id;
-      const { page = 1, limit = 10 } = req.query;
+      const { 
+        page = 1, 
+        limit = 50, 
+        status, 
+        startDate, 
+        endDate, 
+        petType, 
+        reason 
+      } = req.query;
       const offset = (page - 1) * limit;
 
       console.log('Buscando agendamentos para usuário:', userId);
+      console.log('Filtros aplicados:', { status, startDate, endDate, petType, reason });
       console.log('User object:', req.user);
-      const appointments = await Appointment.findByUserId(userId, limit, offset);
+      
+      const appointments = await Appointment.findByUserIdWithFilters(
+        userId, 
+        { status, startDate, endDate, petType, reason },
+        limit, 
+        offset
+      );
       console.log('Agendamentos encontrados:', appointments);
       
-      const total = await Appointment.count();
+      const total = await Appointment.countByUserIdWithFilters(userId, { status, startDate, endDate, petType, reason });
 
       res.json({
         success: true,

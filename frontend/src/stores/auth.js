@@ -174,6 +174,10 @@ export const useAuthStore = defineStore('auth', () => {
     }
   }
 
+  const setUser = (userData) => {
+    user.value = userData
+  }
+
   const initializeAuth = async () => {
     // Se há token salvo, tentar buscar o perfil do usuário
     if (token.value) {
@@ -200,6 +204,7 @@ export const useAuthStore = defineStore('auth', () => {
     updateProfile,
     changePassword,
     refreshToken,
+    setUser,
     initializeAuth
   }
 })

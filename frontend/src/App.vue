@@ -6,11 +6,13 @@
         <div class="flex justify-between items-center h-16">
           <!-- Logo -->
           <div class="flex items-center">
-            <router-link to="/" class="flex items-center space-x-2">
-              <div class="w-8 h-8 bg-primary-600 rounded-lg flex items-center justify-center">
-                <span class="text-white font-bold text-lg">🏥</span>
+            <router-link to="/" class="flex items-center space-x-3">
+              <div class="w-10 h-10 bg-primary-500 rounded-lg flex items-center justify-center shadow-md">
+                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                </svg>
               </div>
-              <span class="text-xl font-bold text-gray-900">Clínica Veterinária</span>
+              <span class="text-xl font-bold text-gray-900">PetCare</span>
             </router-link>
           </div>
 
@@ -18,23 +20,23 @@
           <nav class="hidden md:flex space-x-8">
             <router-link 
               to="/" 
-              class="text-gray-500 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium transition-colors"
-              active-class="text-primary-600"
+              class="text-primary-500 hover:text-primary-600 px-3 py-2 rounded-md text-sm font-medium transition-colors"
+              active-class="text-primary-600 font-semibold"
             >
               Início
             </router-link>
             <router-link 
               to="/appointments" 
-              class="text-gray-500 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium transition-colors"
-              active-class="text-primary-600"
+              class="text-primary-500 hover:text-primary-600 px-3 py-2 rounded-md text-sm font-medium transition-colors"
+              active-class="text-primary-600 font-semibold"
             >
               Agendamentos
             </router-link>
             <router-link 
               v-if="isAdmin"
               to="/admin" 
-              class="text-gray-500 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium transition-colors"
-              active-class="text-primary-600"
+              class="text-primary-500 hover:text-primary-600 px-3 py-2 rounded-md text-sm font-medium transition-colors"
+              active-class="text-primary-600 font-semibold"
             >
               Admin
             </router-link>
@@ -83,13 +85,13 @@
             <template v-else>
               <router-link 
                 to="/login"
-                class="btn-primary"
+                class="bg-primary-500 text-white hover:bg-primary-600 px-4 py-2 rounded-md text-sm font-medium transition-colors"
               >
                 Entrar
               </router-link>
               <router-link 
                 to="/register"
-                class="btn-outline"
+                class="border border-primary-500 text-primary-500 hover:bg-primary-500 hover:text-white px-4 py-2 rounded-md text-sm font-medium transition-colors"
               >
                 Cadastrar
               </router-link>

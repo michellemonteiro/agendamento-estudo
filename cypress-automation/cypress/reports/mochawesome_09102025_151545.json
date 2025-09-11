@@ -1,0 +1,161 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 3,
+    "passes": 1,
+    "pending": 0,
+    "failures": 2,
+    "start": "2025-09-10T18:12:47.317Z",
+    "end": "2025-09-10T18:15:45.763Z",
+    "duration": 178446,
+    "testsRegistered": 3,
+    "passPercent": 33.33333333333333,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "cd92865d-904e-42d5-a8ae-f8e1f3af70f6",
+      "title": "",
+      "fullFile": "cypress/e2e/login.cy.js",
+      "file": "cypress/e2e/login.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "d3a875ec-7025-43d4-a714-03a1b1a30690",
+          "title": "Login Tests",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "should login successfully with valid credentials",
+              "fullTitle": "Login Tests should login successfully with valid credentials",
+              "timedOut": null,
+              "duration": 33541,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 10000ms: expected 'http://localhost:5173/login' to not include '/login'",
+                "estack": "AssertionError: Timed out retrying after 10000ms: expected 'http://localhost:5173/login' to not include '/login'\n    at Context.eval (webpack://cypress-automation/./cypress/e2e/login.cy.js:36:15)\n    at getRet (http://localhost:5173/__cypress/runner/cypress_runner.js:120768:20)\n    at tryCatcher (http://localhost:5173/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise.attempt.Promise.try (http://localhost:5173/__cypress/runner/cypress_runner.js:4285:29)\n    at Context.thenFn (http://localhost:5173/__cypress/runner/cypress_runner.js:120779:66)\n    at Context.then (http://localhost:5173/__cypress/runner/cypress_runner.js:121030:21)\n    at wrapped (http://localhost:5173/__cypress/runner/cypress_runner.js:141618:19)",
+                "diff": null
+              },
+              "uuid": "63d04dce-8ccd-4166-bc6a-704a73b59df6",
+              "parentUUID": "d3a875ec-7025-43d4-a714-03a1b1a30690",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "should show error with invalid credentials",
+              "fullTitle": "Login Tests should show error with invalid credentials",
+              "timedOut": null,
+              "duration": 19490,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "",
+              "err": {},
+              "uuid": "14047054-cdbb-4b81-a796-3c28f86b5e02",
+              "parentUUID": "d3a875ec-7025-43d4-a714-03a1b1a30690",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "should navigate to register page",
+              "fullTitle": "Login Tests should navigate to register page",
+              "timedOut": null,
+              "duration": 18298,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 10000ms: expected '<a.font-medium.text-primary-600.hover:text-primary-500>' to be 'enabled'",
+                "estack": "AssertionError: Timed out retrying after 10000ms: expected '<a.font-medium.text-primary-600.hover:text-primary-500>' to be 'enabled'\n    at Context.eval (webpack://cypress-automation/./cypress/e2e/login.cy.js:80:66)",
+                "diff": null
+              },
+              "uuid": "0dc6ea44-bc31-4748-b962-25682aafccbe",
+              "parentUUID": "d3a875ec-7025-43d4-a714-03a1b1a30690",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "14047054-cdbb-4b81-a796-3c28f86b5e02"
+          ],
+          "failures": [
+            "63d04dce-8ccd-4166-bc6a-704a73b59df6",
+            "0dc6ea44-bc31-4748-b962-25682aafccbe"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 71329,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": false
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true,
+        "timestamp": "mmddyyyy_HHMMss",
+        "reportTitle": "Relatório de Testes - Sistema de Agendamento Veterinário",
+        "reportPageTitle": "Testes E2E - Agendamento Veterinário",
+        "embeddedScreenshots": true,
+        "inlineAssets": true,
+        "saveAllAttempts": false,
+        "charts": true,
+        "code": false,
+        "autoOpen": false
+      },
+      "version": "6.2.0"
+    }
+  }
+}

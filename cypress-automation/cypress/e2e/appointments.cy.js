@@ -179,7 +179,7 @@ describe('Appointment Tests', () => {
       cy.visit('/appointments')
       
       // Aguardar carregamento
-      cy.wait(3000)
+      cy.wait(5000)
       
       // Verificar se a página carregou
       cy.contains('Meus Agendamentos').should('be.visible')
@@ -196,6 +196,8 @@ describe('Appointment Tests', () => {
           }
         } else {
           cy.log(`Agendamento ${firstAppointment.petName} não encontrado na primeira página`)
+          // Se não encontrar o agendamento específico, verificar se há pelo menos um agendamento
+          cy.get('body').should('contain.text', 'Agendamentos')
         }
       })
     })

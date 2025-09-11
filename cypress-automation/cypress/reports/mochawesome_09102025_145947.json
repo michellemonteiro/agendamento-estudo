@@ -1,0 +1,138 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 2,
+    "passes": 1,
+    "pending": 0,
+    "failures": 1,
+    "start": "2025-09-10T17:57:13.101Z",
+    "end": "2025-09-10T17:59:47.902Z",
+    "duration": 154801,
+    "testsRegistered": 2,
+    "passPercent": 50,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "b0df4039-84c8-463f-94e4-e3f17bf247f0",
+      "title": "",
+      "fullFile": "cypress/e2e/debug-appointments-list.cy.js",
+      "file": "cypress/e2e/debug-appointments-list.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "902f7757-5927-4c1b-a13d-82e8a3b19535",
+          "title": "Debug Appointments List",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "should debug appointments list page",
+              "fullTitle": "Debug Appointments List should debug appointments list page",
+              "timedOut": null,
+              "duration": 33166,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "",
+              "err": {},
+              "uuid": "f2f36c53-44a2-4f4e-a403-cba077207ed7",
+              "parentUUID": "902f7757-5927-4c1b-a13d-82e8a3b19535",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "should test API directly for appointments",
+              "fullTitle": "Debug Appointments List should test API directly for appointments",
+              "timedOut": null,
+              "duration": 27016,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "",
+              "err": {
+                "message": "CypressError: Timed out retrying after 10000ms: `cy.wait()` timed out waiting `10000ms` for the 1st response to the route: `loginRequest`. No response ever occurred.\n\nhttps://on.cypress.io/wait\n\nBecause this error occurred during a `before each` hook we are skipping the remaining tests in the current suite: `Debug Appointments List`",
+                "estack": "CypressError: Timed out retrying after 10000ms: `cy.wait()` timed out waiting `10000ms` for the 1st response to the route: `loginRequest`. No response ever occurred.\n\nhttps://on.cypress.io/wait\n\nBecause this error occurred during a `before each` hook we are skipping the remaining tests in the current suite: `Debug Appointments List`\n    at cypressErr (http://localhost:5173/__cypress/runner/cypress_runner.js:77664:18)\n    at Object.errByPath (http://localhost:5173/__cypress/runner/cypress_runner.js:77718:10)\n    at checkForXhr (http://localhost:5173/__cypress/runner/cypress_runner.js:138846:84)\n    at <unknown> (http://localhost:5173/__cypress/runner/cypress_runner.js:138872:28)\n    at tryCatcher (http://localhost:5173/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise.attempt.Promise.try (http://localhost:5173/__cypress/runner/cypress_runner.js:4285:29)\n    at whenStable (http://localhost:5173/__cypress/runner/cypress_runner.js:147282:68)\n    at <unknown> (http://localhost:5173/__cypress/runner/cypress_runner.js:147223:14)\n    at tryCatcher (http://localhost:5173/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise._settlePromiseFromHandler (http://localhost:5173/__cypress/runner/cypress_runner.js:1489:31)\n    at Promise._settlePromise (http://localhost:5173/__cypress/runner/cypress_runner.js:1546:18)\n    at Promise._settlePromise0 (http://localhost:5173/__cypress/runner/cypress_runner.js:1591:10)\n    at Promise._settlePromises (http://localhost:5173/__cypress/runner/cypress_runner.js:1671:18)\n    at Promise._fulfill (http://localhost:5173/__cypress/runner/cypress_runner.js:1615:18)\n    at <unknown> (http://localhost:5173/__cypress/runner/cypress_runner.js:5420:46)",
+                "diff": null
+              },
+              "uuid": "010ba1cd-4144-45ad-8081-4db268ba0022",
+              "parentUUID": "902f7757-5927-4c1b-a13d-82e8a3b19535",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "f2f36c53-44a2-4f4e-a403-cba077207ed7"
+          ],
+          "failures": [
+            "010ba1cd-4144-45ad-8081-4db268ba0022"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 60182,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": false
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true,
+        "timestamp": "mmddyyyy_HHMMss",
+        "reportTitle": "Relatório de Testes - Sistema de Agendamento Veterinário",
+        "reportPageTitle": "Testes E2E - Agendamento Veterinário",
+        "embeddedScreenshots": true,
+        "inlineAssets": true,
+        "saveAllAttempts": false,
+        "charts": true,
+        "code": false,
+        "autoOpen": false
+      },
+      "version": "6.2.0"
+    }
+  }
+}

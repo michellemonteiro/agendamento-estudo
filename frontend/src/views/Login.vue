@@ -2,15 +2,17 @@
   <div class="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
     <div class="max-w-md w-full space-y-8">
       <div>
-        <div class="mx-auto h-12 w-12 bg-primary-600 rounded-lg flex items-center justify-center">
-          <span class="text-white font-bold text-lg">🏥</span>
+        <div class="mx-auto h-12 w-12 bg-primary-500 rounded-lg flex items-center justify-center shadow-md">
+          <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+          </svg>
         </div>
         <h2 class="mt-6 text-center text-3xl font-extrabold text-gray-900">
           Entrar na sua conta
         </h2>
         <p class="mt-2 text-center text-sm text-gray-600">
           Ou
-          <router-link to="/register" class="font-medium text-primary-600 hover:text-primary-500">
+          <router-link to="/register" class="font-medium text-primary-500 hover:text-primary-600">
             cadastre-se gratuitamente
           </router-link>
         </p>
@@ -53,7 +55,8 @@
           <button
             type="submit"
             :disabled="loading"
-            class="btn-primary w-full"
+            class="w-full bg-gray-800 text-white hover:bg-gray-700 focus:ring-primary-500 inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 transition-colors duration-200"
+            style="background-color: #1f2937 !important; color: white !important;"
           >
             <span v-if="loading">Entrando...</span>
             <span v-else>Entrar</span>

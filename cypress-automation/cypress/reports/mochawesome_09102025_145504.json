@@ -1,0 +1,195 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 5,
+    "passes": 4,
+    "pending": 0,
+    "failures": 1,
+    "start": "2025-09-10T17:37:03.684Z",
+    "end": "2025-09-10T17:55:04.791Z",
+    "duration": 1081107,
+    "testsRegistered": 5,
+    "passPercent": 80,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "6fbf3e48-75e9-4287-8a06-850e37d4b188",
+      "title": "",
+      "fullFile": "cypress/e2e/appointments.cy.js",
+      "file": "cypress/e2e/appointments.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "e7bc41c2-45c0-4023-a9f1-cfa493a711ed",
+          "title": "Appointment Tests",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "should create 15 different appointments",
+              "fullTitle": "Appointment Tests should create 15 different appointments",
+              "timedOut": null,
+              "duration": 747778,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "",
+              "err": {},
+              "uuid": "148c1a0d-9adc-4960-ba5b-4429f1807b55",
+              "parentUUID": "e7bc41c2-45c0-4023-a9f1-cfa493a711ed",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "should verify all appointments in the list",
+              "fullTitle": "Appointment Tests should verify all appointments in the list",
+              "timedOut": null,
+              "duration": 39657,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "",
+              "err": {},
+              "uuid": "4286849a-49d6-42a3-98f7-4e4f04fae2ae",
+              "parentUUID": "e7bc41c2-45c0-4023-a9f1-cfa493a711ed",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "should filter appointments by status",
+              "fullTitle": "Appointment Tests should filter appointments by status",
+              "timedOut": null,
+              "duration": 38878,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "",
+              "err": {},
+              "uuid": "673f6d3f-f751-4020-b02f-5ed62ce500c9",
+              "parentUUID": "e7bc41c2-45c0-4023-a9f1-cfa493a711ed",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "should navigate to appointment form from home page",
+              "fullTitle": "Appointment Tests should navigate to appointment form from home page",
+              "timedOut": null,
+              "duration": 31356,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "",
+              "err": {},
+              "uuid": "4c9922fe-e462-42e8-b843-934fbe7deff7",
+              "parentUUID": "e7bc41c2-45c0-4023-a9f1-cfa493a711ed",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "should show appointment details correctly",
+              "fullTitle": "Appointment Tests should show appointment details correctly",
+              "timedOut": null,
+              "duration": 24861,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "",
+              "err": {
+                "message": "CypressError: Timed out retrying after 10000ms: `cy.wait()` timed out waiting `10000ms` for the 1st response to the route: `loginRequest`. No response ever occurred.\n\nhttps://on.cypress.io/wait\n\nBecause this error occurred during a `before each` hook we are skipping the remaining tests in the current suite: `Appointment Tests`",
+                "estack": "CypressError: Timed out retrying after 10000ms: `cy.wait()` timed out waiting `10000ms` for the 1st response to the route: `loginRequest`. No response ever occurred.\n\nhttps://on.cypress.io/wait\n\nBecause this error occurred during a `before each` hook we are skipping the remaining tests in the current suite: `Appointment Tests`\n    at cypressErr (http://localhost:5173/__cypress/runner/cypress_runner.js:77664:18)\n    at Object.errByPath (http://localhost:5173/__cypress/runner/cypress_runner.js:77718:10)\n    at checkForXhr (http://localhost:5173/__cypress/runner/cypress_runner.js:138846:84)\n    at <unknown> (http://localhost:5173/__cypress/runner/cypress_runner.js:138872:28)\n    at tryCatcher (http://localhost:5173/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise.attempt.Promise.try (http://localhost:5173/__cypress/runner/cypress_runner.js:4285:29)\n    at whenStable (http://localhost:5173/__cypress/runner/cypress_runner.js:147282:68)\n    at <unknown> (http://localhost:5173/__cypress/runner/cypress_runner.js:147223:14)\n    at tryCatcher (http://localhost:5173/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise._settlePromiseFromHandler (http://localhost:5173/__cypress/runner/cypress_runner.js:1489:31)\n    at Promise._settlePromise (http://localhost:5173/__cypress/runner/cypress_runner.js:1546:18)\n    at Promise._settlePromise0 (http://localhost:5173/__cypress/runner/cypress_runner.js:1591:10)\n    at Promise._settlePromises (http://localhost:5173/__cypress/runner/cypress_runner.js:1671:18)\n    at Promise._fulfill (http://localhost:5173/__cypress/runner/cypress_runner.js:1615:18)\n    at <unknown> (http://localhost:5173/__cypress/runner/cypress_runner.js:5420:46)",
+                "diff": null
+              },
+              "uuid": "c7b28afc-f46a-408d-85d6-17f9e04c20f4",
+              "parentUUID": "e7bc41c2-45c0-4023-a9f1-cfa493a711ed",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "148c1a0d-9adc-4960-ba5b-4429f1807b55",
+            "4286849a-49d6-42a3-98f7-4e4f04fae2ae",
+            "673f6d3f-f751-4020-b02f-5ed62ce500c9",
+            "4c9922fe-e462-42e8-b843-934fbe7deff7"
+          ],
+          "failures": [
+            "c7b28afc-f46a-408d-85d6-17f9e04c20f4"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 882530,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": false
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true,
+        "timestamp": "mmddyyyy_HHMMss",
+        "reportTitle": "Relatório de Testes - Sistema de Agendamento Veterinário",
+        "reportPageTitle": "Testes E2E - Agendamento Veterinário",
+        "embeddedScreenshots": true,
+        "inlineAssets": true,
+        "saveAllAttempts": false,
+        "charts": true,
+        "code": false,
+        "autoOpen": false
+      },
+      "version": "6.2.0"
+    }
+  }
+}

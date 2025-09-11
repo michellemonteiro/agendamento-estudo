@@ -69,6 +69,131 @@ class Appointment {
     }
   }
 
+  static async findByUserIdWithFilters(userId, filters = {}, limit = 50, offset = 0) {
+    let query = `
+      SELECT * FROM appointments 
+      WHERE user_id = $1
+    `;
+    
+    const values = [userId];
+    let paramCount = 1;
+    const conditions = [];
+    
+    // Filtro por status
+    if (filters.status) {
+      paramCount++;
+      conditions.push(`status = $${paramCount}`);
+      values.push(filters.status);
+    }
+    
+    // Filtro por tipo de pet
+    if (filters.petType) {
+      paramCount++;
+      conditions.push(`pet_type = $${paramCount}`);
+      values.push(filters.petType);
+    }
+    
+    // Filtro por motivo
+    if (filters.reason) {
+      paramCount++;
+      conditions.push(`reason = $${paramCount}`);
+      values.push(filters.reason);
+    }
+    
+    // Filtro por data inicial
+    if (filters.startDate) {
+      paramCount++;
+      conditions.push(`appointment_date >= $${paramCount}`);
+      values.push(filters.startDate);
+    }
+    
+    // Filtro por data final
+    if (filters.endDate) {
+      paramCount++;
+      conditions.push(`appointment_date <= $${paramCount}`);
+      values.push(filters.endDate);
+    }
+    
+    // Adicionar condições WHERE se existirem
+    if (conditions.length > 0) {
+      query += ' AND ' + conditions.join(' AND ');
+    }
+    
+    // Adicionar ORDER BY, LIMIT e OFFSET
+    paramCount++;
+    query += ` ORDER BY appointment_date DESC, appointment_time DESC LIMIT $${paramCount}`;
+    values.push(limit);
+    
+    paramCount++;
+    query += ` OFFSET $${paramCount}`;
+    values.push(offset);
+    
+    try {
+      const result = await db.query(query, values);
+      return result.rows;
+    } catch (error) {
+      throw new Error(`Erro ao buscar agendamentos do usuário com filtros: ${error.message}`);
+    }
+  }
+
+  static async countByUserIdWithFilters(userId, filters = {}) {
+    let query = `
+      SELECT COUNT(*) FROM appointments 
+      WHERE user_id = $1
+    `;
+    
+    const values = [userId];
+    let paramCount = 1;
+    const conditions = [];
+    
+    // Filtro por status
+    if (filters.status) {
+      paramCount++;
+      conditions.push(`status = $${paramCount}`);
+      values.push(filters.status);
+    }
+    
+    // Filtro por tipo de pet
+    if (filters.petType) {
+      paramCount++;
+      conditions.push(`pet_type = $${paramCount}`);
+      values.push(filters.petType);
+    }
+    
+    // Filtro por motivo
+    if (filters.reason) {
+      paramCount++;
+      conditions.push(`reason = $${paramCount}`);
+      values.push(filters.reason);
+    }
+    
+    // Filtro por data inicial
+    if (filters.startDate) {
+      paramCount++;
+      conditions.push(`appointment_date >= $${paramCount}`);
+      values.push(filters.startDate);
+    }
+    
+    // Filtro por data final
+    if (filters.endDate) {
+      paramCount++;
+      conditions.push(`appointment_date <= $${paramCount}`);
+      values.push(filters.endDate);
+    }
+    
+    // Adicionar condições WHERE se existirem
+    if (conditions.length > 0) {
+      query += ' AND ' + conditions.join(' AND ');
+    }
+    
+    try {
+      const result = await db.query(query, values);
+      return parseInt(result.rows[0].count);
+    } catch (error) {
+      throw new Error(`Erro ao contar agendamentos do usuário com filtros: ${error.message}`);
+    }
+  }
+
   static async findByDate(date) {
     const query = `
       SELECT a.*, u.name as user_name, u.email as user_email

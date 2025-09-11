@@ -11,12 +11,20 @@
     "test:login": "cypress run --spec 'cypress/e2e/login.cy.js'",
     "test:appointments": "cypress run --spec 'cypress/e2e/appointments.cy.js'",
     "test:individual": "cypress run --spec 'cypress/e2e/individual-appointments.cy.js'",
-    "test:all": "cypress run --spec 'cypress/e2e/*.cy.js'"
+    "test:profile": "cypress run --spec 'cypress/e2e/profile.cy.js'",
+    "test:all": "cypress run --spec 'cypress/e2e/*.cy.js'",
+    "test:reports": "./run-tests-with-reports.sh",
+    "test:professional": "./run-tests-with-reports.sh",
+    "report:generate": "node generate-report.js",
+    "report:open": "open cypress/reports/relatorio-completo.html"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "cypress": "^15.0.0"
+    "cypress": "^15.0.0",
+    "mochawesome": "^7.1.3",
+    "mochawesome-merge": "^5.0.0",
+    "mochawesome-report-generator": "^6.2.0"
   }
 }

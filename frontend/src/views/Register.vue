@@ -91,7 +91,8 @@
           <button
             type="submit"
             :disabled="loading"
-            class="btn-primary w-full"
+            class="w-full bg-gray-800 text-white hover:bg-gray-700 focus:ring-primary-500 inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 transition-colors duration-200"
+            style="background-color: #1f2937 !important; color: white !important;"
           >
             <span v-if="loading">Criando conta...</span>
             <span v-else>Criar conta</span>
