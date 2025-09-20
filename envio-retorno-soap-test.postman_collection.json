@@ -1,0 +1,557 @@
+{
+	"info": {
+		"_postman_id": "59795839-915d-4b13-a998-35b4f9597818",
+		"name": "envio-retorno-soap-test",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "42535346"
+	},
+	"item": [
+		{
+			"name": "teste-mock-local",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "text/xml; charset=utf-8",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:web=\"http://webservices.portal.fidc.fromtis.com.br/\">\n  <soapenv:Header/>\n  <soapenv:Body>\n    <web:retorno>\n      <retornoAquisicao id=\"12345\">\n        <retornoProcessamento>\n          <status>SUCESSO</status>\n          <erros>\n          </erros>\n        </retornoProcessamento>\n        \n        <operacao>\n          <valorLiquido>1000000.50</valorLiquido>\n          <valorBruto>1050000.00</valorBruto>\n          <comAdiantamento>true</comAdiantamento>\n          <termoCessao>Termo de Cessão de Direitos Creditórios - FIDC</termoCessao>\n          <valorRecompra>1000000.50</valorRecompra>\n          <valorReembolso>0.00</valorReembolso>\n        </operacao>\n        \n        <custodiante>\n          <nomeCustodiante>Banco Custodiante S.A.</nomeCustodiante>\n          <cnpjCustodiante>12.345.678/0001-90</cnpjCustodiante>\n        </custodiante>\n        \n        <fundo>\n          <cnpjFundo>98.765.432/0001-10</cnpjFundo>\n          <nomeFundo>FIDC Exemplo Investimentos</nomeFundo>\n          \n          <partes>\n            <parte tipo=\"CEDENTE\">\n              <nome>Empresa Cedente Ltda</nome>\n              <cpf>123.456.789-00</cpf>\n              <email>cedente@empresa.com.br</email>\n              <papel>Cedente</papel>\n            </parte>\n            <parte tipo=\"CESSIONARIO\">\n              <nome>FIDC Exemplo Investimentos</nome>\n              <cpf>98.765.432-10</cpf>\n              <email>fidc@exemplo.com.br</email>\n              <papel>Cessionário</papel>\n            </parte>\n          </partes>\n          \n          <testemunhas>\n            <testemunha>\n              <nome>João Silva</nome>\n              <cpf>111.222.333-44</cpf>\n              <email>joao.silva@testemunha.com.br</email>\n            </testemunha>\n            <testemunha>\n              <nome>Maria Santos</nome>\n              <cpf>555.666.777-88</cpf>\n              <email>maria.santos@testemunha.com.br</email>\n            </testemunha>\n          </testemunhas>\n        </fundo>\n        \n        <consultoria>\n          <nomeConsultoria>Consultoria Jurídica Exemplo</nomeConsultoria>\n          <cnpjConsultoria>11.222.333/0001-44</cnpjConsultoria>\n        </consultoria>\n        \n        <cedente>\n          <nomeCedente>Empresa Cedente Ltda</nomeCedente>\n          <cnpjCedente>12.345.678/0001-90</cnpjCedente>\n          <enderecoCedente>\n            <logradouro>Rua das Flores, 123</logradouro>\n            <bairro>Centro</bairro>\n            <cidade>São Paulo</cidade>\n            <estado>SP</estado>\n            <cep>01234-567</cep>\n          </enderecoCedente>\n        </cedente>\n      </retornoAquisicao>\n    </web:retorno>\n  </soapenv:Body>\n</soapenv:Envelope>\n",
+					"options": {
+						"raw": {
+							"language": "xml"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/teste-fidic",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"teste-fidic"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "singulare-hml",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "text/xml; charset=utf-8",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n<SOAP-ENV:Envelope xmlns:SOAP-ENV=\"http://schemas.xmlsoap.org/soap/envelope/\">\n    <SOAP-ENV:Header/>\n    <SOAP-ENV:Body>\n        <ns2:retorno xmlns:ns2=\"http://webservices.portal.fidc.fromtis.com.br/\">\n            <retornoAquisicao id=\"155108\">\n                <retornoProcessamento>\n                    <status>00</status>\n                    <erros/>\n                </retornoProcessamento>\n                <operacao>\n                    <valorLiquido>315214.78</valorLiquido>\n                    <valorBruto>325082.03</valorBruto>\n                    <comAdiantamento>false</comAdiantamento>\n                    <termoCessao>WBATC00000578188.p7s</termoCessao>\n                    <valorRecompra>0.0</valorRecompra>\n                </operacao>\n                <custodiante>\n                    <nomeCustodiante>CUSTODIANTE BRITECH</nomeCustodiante>\n                    <cnpjCustodiante>22453264000133</cnpjCustodiante>\n                </custodiante>\n                <fundo>\n                    <cnpjFundo>10820882000195</cnpjFundo>\n                    <nomeFundo>FIDC TESTE</nomeFundo>\n                    <partes>\n                        <parte tipo=\"Individual\">\n                            <nome>Rodrigo Lima</nome>\n                            <cpf>82192419007</cpf>\n                            <email>rodrigo.silva@crdc.com.br</email>\n                            <papel>Representante</papel>\n                        </parte>\n                    </partes>\n                    <testemunhas/>\n                </fundo>\n                <consultoria>\n                    <nomeConsultoria>EC BANCO BZA FACTORING</nomeConsultoria>\n                    <cnpjConsultoria>96425574000180</cnpjConsultoria>\n                    <partes>\n                        <parte tipo=\"Individual\">\n                            <nome>Rodrigo Lima</nome>\n                            <cpf>82192419007</cpf>\n                            <email>rodrigo.silva@crdc.com.br</email>\n                            <papel>Representante</papel>\n                        </parte>\n                    </partes>\n                </consultoria>\n                <cedente>\n                    <cnpj>83967540000176</cnpj>\n                    <nome>CEDENTE TESTE PRODUCAO</nome>\n                    <endereco>Rua Maestro Cardim</endereco>\n                    <numero>1293</numero>\n                    <complemento>10 andar</complemento>\n                    <bairro>Bela Vista</bairro>\n                    <cidade>Sao Paulo</cidade>\n                    <uf>SP</uf>\n                    <cep>01323001</cep>\n                    <telefone>974137162</telefone>\n                    <inscricaoEstadual>isento</inscricaoEstadual>\n                    <inscricaoMunicipal>isento</inscricaoMunicipal>\n                    <partes/>\n                    <avalistas/>\n                    <titulos>\n                        <titulo tipo=\"Duplicata\">\n                            <numero>155108-1</numero>\n                            <numeroControleParticipante>19294 00 00 00002</numeroControleParticipante>\n                            <dataDeEmissaoDuplicata>2024-01-19T00:00:00.000-03:00</dataDeEmissaoDuplicata>\n                            <dataDeVencimentoDuplicata>2024-02-28T00:00:00.000-03:00</dataDeVencimentoDuplicata>\n                            <valorBruto>325082.03</valorBruto>\n                            <valorLiquido>315214.78</valorLiquido>\n                            <numeroDaNotaFiscal>22201383</numeroDaNotaFiscal>\n                            <serieDaNotaFiscal>001</serieDaNotaFiscal>\n                            <nomePkcs7>WBADP00010711733.p7s</nomePkcs7>\n                            <chaveNfe>11131050414147000104550010222013831632313666</chaveNfe>\n                            <sacado>\n                                <nome>RODRIGO LIMA</nome>\n                                <cpf>82192419007</cpf>\n                                <endereco>RUA TESTE TESTE teste teste ts 01323001</endereco>\n                                <numero/>\n                                <email>nao informado</email>\n                                <tipo>CPF</tipo>\n                                <partes/>\n                            </sacado>\n                            <comCoobrigacao>false</comCoobrigacao>\n                        </titulo>\n                    </titulos>\n                    <titulosRecompra/>\n                </cedente>\n            </retornoAquisicao>\n        </ns2:retorno>\n    </SOAP-ENV:Body>\n</SOAP-ENV:Envelope>",
+					"options": {
+						"raw": {
+							"language": "xml"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://portalfidchmg.singulare.com.br:443/portal/retornoCertificacaoDigital?wsdl",
+					"protocol": "https",
+					"host": [
+						"portalfidchmg",
+						"singulare",
+						"com",
+						"br"
+					],
+					"port": "443",
+					"path": [
+						"portal",
+						"retornoCertificacaoDigital"
+					],
+					"query": [
+						{
+							"key": "wsdl",
+							"value": null
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "britech-hml",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "text/xml; charset=utf-8"
+					},
+					{
+						"key": "Username",
+						"value": "lastroWS"
+					},
+					{
+						"key": "Password",
+						"value": "lastroWS@250123"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n    <soap:Header/>\n    <soap:Body>\n        <retorno xmlns=\"http://webservices.portal.fidc.fromtis.com.br/\">\n            <retornoAquisicao id=\"2301\">\n                <retornoProcessamento>\n                    <status>00</status>\n                    <erros/>\n                </retornoProcessamento>\n                <operacao>\n                    <valorLiquido>2927.51</valorLiquido>\n                    <valorBruto>4691.4</valorBruto>\n                    <comAdiantamento>false</comAdiantamento>\n                    <termoCessao>WBATC00000563532.p7s</termoCessao>\n                    <valorRecompra>0.0</valorRecompra>\n                </operacao>\n                <custodiante>\n                    <nomeCustodiante>LASTRO RDV DISTRIBUIDORA DE TITULOS E VALORES MOBILARIOS LTDA</nomeCustodiante>\n                    <cnpjCustodiante>71590442000183</cnpjCustodiante>\n                </custodiante>\n                <fundo>\n                    <cnpjFundo>43076509000120</cnpjFundo>\n                    <nomeFundo>CERTO - FUNDO DE INVESTIMENTO EM DIREITOS CREDITORIOS</nomeFundo>\n                    <partes>\n                        <parte tipo=\"Conjunto\">\n                            <nome>Adriana Hernandes</nome>\n                            <cpf>34402719860</cpf>\n                            <email>teste@gmail.com</email>\n                            <papel>Representante</papel>\n                        </parte>\n                    </partes>\n                    <testemunhas/>\n                </fundo>\n                <consultoria>\n                    <nomeConsultoria>PROVER PROMOÇÃO DE VENDAS DE INSTITUIÇÃO DE PAGAMENTO</nomeConsultoria>\n                    <cnpjConsultoria>20308187000100</cnpjConsultoria>\n                    <partes>\n                        <parte tipo=\"Individual\">\n                            <nome>ALBERICO RODRIGUES DA SILVA</nome>\n                            <cpf>34402719860</cpf>\n                            <email>teste@gmail.com</email>\n                            <papel>Representante</papel>\n                        </parte>\n                    </partes>\n                </consultoria>\n                <cedente>\n                    <cnpj>50032584000155</cnpj>\n                    <nome>LOAN BRASIL</nome>\n                    <endereco>RUA 24 DE MAIO</endereco>\n                    <numero>399</numero>\n                    <complemento/>\n                    <bairro/>\n                    <cidade>MANAUS</cidade>\n                    <uf/>\n                    <cep>69010080</cep>\n                    <telefone/>\n                    <inscricaoEstadual/>\n                    <inscricaoMunicipal>57629601</inscricaoMunicipal>\n                    <partes/>\n                    <avalistas/>\n                    <titulos>\n                        <titulo tipo=\"Contrato\">\n                            <numero>5002520001</numero>\n                            <numeroControleParticipante>5002520001               </numeroControleParticipante>\n                            <dataDeEmissaoDuplicata>2025-07-31T00:00:00.000-03:00</dataDeEmissaoDuplicata>\n                            <dataDeVencimentoDuplicata>2025-09-10T03:00:00.000-03:00</dataDeVencimentoDuplicata>\n                            <valorBruto>390.95</valorBruto>\n                            <valorLiquido>243.96</valorLiquido>\n                            <numeroDaNotaFiscal/>\n                            <serieDaNotaFiscal/>\n                            <nomePkcs7/>\n                            <chaveNfe/>\n                            <sacado>\n                                <nome>MARILDA NEVES DA COSTA</nome>\n                                <cpf>63129884220</cpf>\n                                <endereco>RUA FRANCISCO BEZERRA FILHO, 1534 MANACA 00000000</endereco>\n                                <numero/>\n                                <email>nao informado</email>\n                                <tipo>CPF</tipo>\n                                <partes/>\n                            </sacado>\n                            <comCoobrigacao>false</comCoobrigacao>\n                        </titulo>\n                    </titulos>\n                    <titulosRecompra/>\n                </cedente>\n            </retornoAquisicao>\n        </retorno>\n    </soap:Body>\n</soap:Envelope>",
+					"options": {
+						"raw": {
+							"language": "xml"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://qa-hm.britech.com.br/REC-LASTRO-API/soap/IntegracaoCertificadora.asmx?wsdl=null",
+					"protocol": "https",
+					"host": [
+						"qa-hm",
+						"britech",
+						"com",
+						"br"
+					],
+					"path": [
+						"REC-LASTRO-API",
+						"soap",
+						"IntegracaoCertificadora.asmx"
+					],
+					"query": [
+						{
+							"key": "wsdl",
+							"value": "null"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "api-britech-test-REST",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"url\": \"https://qa-hm.britech.com.br/REC-LASTRO-API/soap/IntegracaoCertificadora.asmx?wsdl=null\",\n    \"httpHeaders\": {\n        \"Username\": \"lastroWS\",\n        \"Password\": \"lastroWS@250123\",\n        \"Content-type\": \"text/xml; charset=utf-8\"\n    },\n    \"xmlBody\": \"<soap:Envelope xmlns:soap=\\\"http://schemas.xmlsoap.org/soap/envelope/\\\"><soap:Header/><soap:Body><retorno xmlns=\\\"http://webservices.portal.fidc.fromtis.com.br/\\\"><retornoAquisicao id=\\\"2301\\\"><retornoProcessamento><status>00</status><erros/></retornoProcessamento><operacao><valorLiquido>2927.51</valorLiquido><valorBruto>4691.4</valorBruto><comAdiantamento>false</comAdiantamento><termoCessao>WBATC00000563532.p7s</termoCessao><valorRecompra>0.0</valorRecompra></operacao><custodiante><nomeCustodiante>LASTRO RDV DISTRIBUIDORA DE TITULOS E VALORES MOBILARIOS LTDA</nomeCustodiante><cnpjCustodiante>71590442000183</cnpjCustodiante></custodiante><fundo><cnpjFundo>43076509000120</cnpjFundo><nomeFundo>CERTO - FUNDO DE INVESTIMENTO EM DIREITOS CREDITORIOS</nomeFundo><partes><parte tipo=\\\"Conjunto\\\"><nome>Adriana Hernandes</nome><cpf>34402719860</cpf><email>teste@gmail.com</email><papel>Representante</papel></parte></partes><testemunhas/></fundo><consultoria><nomeConsultoria>PROVER PROMOÇÃO DE VENDAS DE INSTITUIÇÃO DE PAGAMENTO</nomeConsultoria><cnpjConsultoria>20308187000100</cnpjConsultoria><partes><parte tipo=\\\"Individual\\\"><nome>ALBERICO RODRIGUES DA SILVA</nome><cpf>34402719860</cpf><email>teste@gmail.com</email><papel>Representante</papel></parte></partes></consultoria><cedente><cnpj>50032584000155</cnpj><nome>LOAN BRASIL</nome><endereco>RUA 24 DE MAIO</endereco><numero>399</numero><complemento/><bairro/><cidade>MANAUS</cidade><uf/><cep>69010080</cep><telefone/><inscricaoEstadual/><inscricaoMunicipal>57629601</inscricaoMunicipal><partes/><avalistas/><titulos><titulo tipo=\\\"Contrato\\\"><numero>5002520001</numero><numeroControleParticipante>5002520001 </numeroControleParticipante><dataDeEmissaoDuplicata>2025-07-31T00:00:00.000-03:00</dataDeEmissaoDuplicata><dataDeVencimentoDuplicata>2025-09-10T03:00:00.000-03:00</dataDeVencimentoDuplicata><valorBruto>390.95</valorBruto><valorLiquido>243.96</valorLiquido><numeroDaNotaFiscal/><serieDaNotaFiscal/><nomePkcs7/><chaveNfe/><sacado><nome>MARILDA NEVES DA COSTA</nome><cpf>63129884220</cpf><endereco>RUA FRANCISCO BEZERRA FILHO, 1534 MANACA 00000000</endereco><numero/><email>nao informado</email><tipo>CPF</tipo><partes/></sacado><comCoobrigacao>false</comCoobrigacao></titulo></titulos><titulosRecompra/></cedente></retornoAquisicao></retorno></soap:Body></soap:Envelope>\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/retorno/operacao/rest",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"retorno",
+						"operacao",
+						"rest"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "api-singulare-hml-test",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    //\"url\": \"http://localhost:3000/teste-fidic\",\n    \"url\": \"https://portalfidchmg.singulare.com.br:443/portal/retornoCertificacaoDigital\",\n    \"namespace\": \"TESTE\",\n    \"serviceName\":\"RetornoCertificadoDigital\",\n    \"portName\": \"RetornoCertificadoDigitalPort\",\n    \"action\": \"TESTE\",\n    \"username\": null,\n    \"password\": null,\n    // \"httpHeaders\": {\n    //     \"Username\": \"teste\",\n    //     \"Password\": \"1111\"\n    //.    \"Content-type\": \"application/soap+xml; charset=ISO-8859-1\"\n    // },\n    \"xmlBody\": \"<?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\" standalone=\\\"yes\\\"?><ns2:retorno xmlns:ns2=\\\"http://webservices.portal.fidc.fromtis.com.br/\\\"><retornoAquisicao id=\\\"155108\\\"><retornoProcessamento><status>00</status><erros/></retornoProcessamento><operacao><valorLiquido>315214.78</valorLiquido><valorBruto>325082.03</valorBruto><comAdiantamento>false</comAdiantamento><termoCessao>WBATC00000578188.p7s</termoCessao><valorRecompra>0.0</valorRecompra></operacao><custodiante><nomeCustodiante>CUSTODIANTE BRITECH</nomeCustodiante><cnpjCustodiante>22453264000133</cnpjCustodiante></custodiante><fundo><cnpjFundo>10820882000195</cnpjFundo><nomeFundo>FIDC TESTE</nomeFundo><partes><parte tipo=\\\"Individual\\\"><nome>Rodrigo Lima</nome><cpf>82192419007</cpf><email>rodrigo.silva@crdc.com.br</email><papel>Representante</papel></parte></partes><testemunhas/></fundo><consultoria><nomeConsultoria>EC BANCO BZA FACTORING</nomeConsultoria><cnpjConsultoria>96425574000180</cnpjConsultoria><partes><parte tipo=\\\"Individual\\\"><nome>Rodrigo Lima</nome><cpf>82192419007</cpf><email>rodrigo.silva@crdc.com.br</email><papel>Representante</papel></parte></partes></consultoria><cedente><cnpj>83967540000176</cnpj><nome>CEDENTE TESTE PRODUCAO</nome><endereco>Rua Maestro Cardim</endereco><numero>1293</numero><complemento>10 andar</complemento><bairro>Bela Vista</bairro><cidade>Sao Paulo</cidade><uf>SP</uf><cep>01323001</cep><telefone>974137162</telefone><inscricaoEstadual>isento</inscricaoEstadual><inscricaoMunicipal>isento</inscricaoMunicipal><partes/><avalistas/><titulos><titulo tipo=\\\"Duplicata\\\"><numero>155108-1</numero><numeroControleParticipante>19294 00 00 00002</numeroControleParticipante><dataDeEmissaoDuplicata>2024-01-19T00:00:00.000-03:00</dataDeEmissaoDuplicata><dataDeVencimentoDuplicata>2024-02-28T00:00:00.000-03:00</dataDeVencimentoDuplicata><valorBruto>325082.03</valorBruto><valorLiquido>315214.78</valorLiquido><numeroDaNotaFiscal>22201383</numeroDaNotaFiscal><serieDaNotaFiscal>001</serieDaNotaFiscal><nomePkcs7>WBADP00010711733.p7s</nomePkcs7><chaveNfe>11131050414147000104550010222013831632313666</chaveNfe><sacado><nome>RODRIGO LIMA</nome><cpf>82192419007</cpf><endereco>RUA TESTE TESTE teste teste ts 01323001</endereco><numero></numero><email>nao informado</email><tipo>CPF</tipo><partes/></sacado><comCoobrigacao>false</comCoobrigacao></titulo></titulos><titulosRecompra/></cedente></retornoAquisicao></ns2:retorno>\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/retorno/operacao/rest",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"retorno",
+						"operacao",
+						"rest"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "DEV-F1-NOVA-OPERACAO",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:web=\"http://webservices.portal.fidc.fromtis.com.br/\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <web:requisicao>\n         \t<requisicaoCertificado id=\"155116\">\n\t\t\t<operacao>\n\t\t\t\t<valorLiquido>315214.78</valorLiquido>\n\t\t\t\t<valorBruto>325082.03</valorBruto>\n\t\t\t\t<comAdiantamento>false</comAdiantamento>\n\t\t\t\t<termoCessao>155116</termoCessao>\n\t\t\t\t<valorRecompra>0</valorRecompra>\n\t\t\t</operacao>\n\t\t\t<custodiante>\n\t\t\t\t<nomeCustodiante>CUSTODIANTE TESTE</nomeCustodiante>\n\t\t\t\t<cnpjCustodiante>22453264000133</cnpjCustodiante>\n\t\t\t</custodiante>\n\t\t\t<fundo>\n\t\t\t\t<cnpjFundo>10820882000195</cnpjFundo>\n\t\t\t\t<nomeFundo>FUNDO TESTE</nomeFundo>\n\t\t\t\t<partes>\n\t\t\t\t\t<parte tipo=\"Individual\">\n\t\t\t\t\t\t<nome>Rodrigo Lima</nome>\n\t\t\t\t\t\t<cpf>04669310348</cpf>\n\t\t\t\t\t\t<email>rodrigo.silva@crdc.com.br</email>\n\t\t\t\t\t\t<papel>Representante</papel>\n\t\t\t\t\t</parte>\n\t\t\t\t</partes>\n\t\t\t\t<testemunhas/>\n\t\t\t</fundo>\n\t\t\t<consultoria>\n\t\t\t\t<nomeConsultoria>EC BANCO BZA</nomeConsultoria>\n\t\t\t\t<cnpjConsultoria>96425574000180</cnpjConsultoria>\n\t\t\t\t<partes>\n\t\t\t\t\t<parte tipo=\"Individual\">\n\t\t\t\t\t\t<nome>Rodrigo Lima</nome>\n\t\t\t\t\t\t<cpf>04669310348</cpf>\n\t\t\t\t\t\t<email>rodrigo.silva@crdc.com.br</email>\n\t\t\t\t\t\t<papel>Representante</papel>\n\t\t\t\t\t</parte>\n\t\t\t\t</partes>\n\t\t\t</consultoria>\n\t\t\t<cedente>\n\t\t\t\t<cnpj>83967540000176</cnpj>\n\t\t\t\t<nome>CEDENTE TESTE</nome>\n\t\t\t\t<endereco>Rua Maestro Cardim</endereco>\n\t\t\t\t<numero>1293</numero>\n\t\t\t\t<complemento>10 andar</complemento>\n\t\t\t\t<bairro>Bela Vista</bairro>\n\t\t\t\t<cidade>Sao Paulo</cidade>\n\t\t\t\t<uf>SP</uf>\n\t\t\t\t<cep>01323001</cep>\n\t\t\t\t<telefone>1151055491</telefone>\n\t\t\t\t<banco>033</banco>\n\t\t\t\t<agencia>1111</agencia>\n\t\t\t\t<conta>111111111</conta>\n\t\t\t\t<partes>\n\t\t\t\t\t<parte>\n\t\t\t\t\t\t<nome>Rodrigo Lima</nome>\n\t\t\t\t\t\t<cpf>04669310348</cpf>\n\t\t\t\t\t\t<email>rodrigo.silva@crdc.com.br</email>\n\t\t\t\t\t\t<papel>Representante</papel>\n\t\t\t\t\t\t<assinaIsoladamente>true</assinaIsoladamente>\n\t\t\t\t\t\t<emiteDuplicata>true</emiteDuplicata>\n\t\t\t\t\t\t<assinaPorEndosso>true</assinaPorEndosso>\n\t\t\t\t\t\t<assinaTermoCessao>true</assinaTermoCessao>\n\t\t\t\t\t</parte>\n\t\t\t\t</partes>\n\t\t\t\t<avalistas>\n\t\t\t\t\t<avalista>\n\t\t\t\t\t\t<nome>Rodrigo Lima</nome>\n\t\t\t\t\t\t<cpf>04669310348</cpf>\n\t\t\t\t\t\t<email>rodrigo.silva@crdc.com.br</email>\n\t\t\t\t\t\t<papel>Avalista</papel>\n\t\t\t\t\t</avalista>\n\t\t\t\t</avalistas>\n\t\t\t\t<titulos>\n\t\t\t\t\t<titulo tipo=\"Duplicata\">\n\t\t\t\t\t\t<numero>155116-1</numero>\n\t\t\t\t\t\t<numeroControleParticipante>19294 00 00 00002</numeroControleParticipante>\n\t\t\t\t\t\t<dataDeEmissaoDuplicata>2024-01-19T00:00:00.000-03:00</dataDeEmissaoDuplicata>\n\t\t\t\t\t\t<dataDeVencimentoDuplicata>2024-02-28T00:00:00.000-03:00</dataDeVencimentoDuplicata>\n\t\t\t\t\t\t<valorBruto>325082.03</valorBruto>\n\t\t\t\t\t\t<valorLiquido>315214.78</valorLiquido>\n\t\t\t\t\t\t<numeroDaNotaFiscal>1383</numeroDaNotaFiscal>\n\t\t\t\t\t\t<serieDaNotaFiscal>1</serieDaNotaFiscal>\n\t\t\t\t\t\t<chaveNfe>11131050414147000104550010222013831632313666</chaveNfe>\n\t\t\t\t\t\t<sacado>\n\t\t\t\t\t\t\t<nome>Rodrigo Lima</nome>\n\t\t\t\t\t\t\t<cpf>04669310348</cpf>\n\t\t\t\t\t\t\t<endereco>RUA TESTE</endereco>\n\t\t\t\t\t\t\t<numero xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:nil=\"true\"/>\n\t\t\t\t\t\t\t<complemento xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:nil=\"true\"/>\n\t\t\t\t\t\t\t<bairro>TESTE</bairro>\n\t\t\t\t\t\t\t<cidade>teste teste</cidade>\n\t\t\t\t\t\t\t<UF>ts</UF>\n\t\t\t\t\t\t\t<CEP>01323001</CEP>\n\t\t\t\t\t\t\t<pais>Brasil</pais>\n\t\t\t\t\t\t\t<tipo>CNPJ</tipo>\n\t\t\t\t\t\t\t<partes/>\n\t\t\t\t\t\t</sacado>\n\t\t\t\t\t\t<comCoobrigacao>true</comCoobrigacao>\n\t\t\t\t\t</titulo>\n\t\t\t\t</titulos>\n\t\t\t\t<titulosRecompra/>\n\t\t\t</cedente>\n\t\t</requisicaoCertificado>            \n      </web:requisicao>\n   </soapenv:Body>\n</soapenv:Envelope>",
+					"options": {
+						"raw": {
+							"language": "xml"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://dev.crdc.com.br:8443/fromtis/RequisicaoCertificacaoDigital",
+					"protocol": "https",
+					"host": [
+						"dev",
+						"crdc",
+						"com",
+						"br"
+					],
+					"port": "8443",
+					"path": [
+						"fromtis",
+						"RequisicaoCertificacaoDigital"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "XML-gerado-F1-DEV",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-type",
+						"value": "application/soap+xml; charset=ISO-8859-1",
+						"type": "text"
+					},
+					{
+						"key": "Username",
+						"value": "junior.wba",
+						"type": "text"
+					},
+					{
+						"key": "Password",
+						"value": "1111",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n<SOAP-ENV:Envelope xmlns:SOAP-ENV=\"http://schemas.xmlsoap.org/soap/envelope/\">\n    <SOAP-ENV:Header/>\n    <SOAP-ENV:Body>\n        <ns2:retorno xmlns:ns2=\"http://webservices.portal.fidc.fromtis.com.br/\">\n            <retornoAquisicao id=\"155113\">\n                <retornoProcessamento>\n                    <status>00</status>\n                    <erros/>\n                </retornoProcessamento>\n                <operacao>\n                    <valorLiquido>315214.78</valorLiquido>\n                    <valorBruto>325082.03</valorBruto>\n                    <comAdiantamento>false</comAdiantamento>\n                    <termoCessao>WBATC00000578202.p7s</termoCessao>\n                    <valorRecompra>0.0</valorRecompra>\n                </operacao>\n                <custodiante>\n                    <nomeCustodiante>CUSTODIANTE BRITECH</nomeCustodiante>\n                    <cnpjCustodiante>22453264000133</cnpjCustodiante>\n                </custodiante>\n                <fundo>\n                    <cnpjFundo>10820882000195</cnpjFundo>\n                    <nomeFundo>FIDC TESTE</nomeFundo>\n                    <partes>\n                        <parte tipo=\"Individual\">\n                            <nome>Rodrigo Lima</nome>\n                            <cpf>04669310348</cpf>\n                            <email>rodrigo.silva@crdc.com.br</email>\n                            <papel>Representante</papel>\n                        </parte>\n                    </partes>\n                    <testemunhas/>\n                </fundo>\n                <consultoria>\n                    <nomeConsultoria>EC BANCO BZA FACTORING</nomeConsultoria>\n                    <cnpjConsultoria>96425574000180</cnpjConsultoria>\n                    <partes>\n                        <parte tipo=\"Individual\">\n                            <nome>Rodrigo Lima</nome>\n                            <cpf>04669310348</cpf>\n                            <email>rodrigo.silva@crdc.com.br</email>\n                            <papel>Representante</papel>\n                        </parte>\n                    </partes>\n                </consultoria>\n                <cedente>\n                    <cnpj>83967540000176</cnpj>\n                    <nome>CEDENTE TESTE PRODUCAO</nome>\n                    <endereco>Rua Maestro Cardim</endereco>\n                    <numero>1293</numero>\n                    <complemento>10 andar</complemento>\n                    <bairro>Bela Vista</bairro>\n                    <cidade>Sao Paulo</cidade>\n                    <uf>SP</uf>\n                    <cep>01323001</cep>\n                    <telefone>974137162</telefone>\n                    <inscricaoEstadual>isento</inscricaoEstadual>\n                    <inscricaoMunicipal>isento</inscricaoMunicipal>\n                    <partes/>\n                    <avalistas/>\n                    <titulos>\n                        <titulo tipo=\"Duplicata\">\n                            <numero>155113-1</numero>\n                            <numeroControleParticipante>19294 00 00 00002</numeroControleParticipante>\n                            <dataDeEmissaoDuplicata>2024-01-19T00:00:00.000-03:00</dataDeEmissaoDuplicata>\n                            <dataDeVencimentoDuplicata>2024-02-28T00:00:00.000-03:00</dataDeVencimentoDuplicata>\n                            <valorBruto>325082.03</valorBruto>\n                            <valorLiquido>315214.78</valorLiquido>\n                            <numeroDaNotaFiscal>22201383</numeroDaNotaFiscal>\n                            <serieDaNotaFiscal>001</serieDaNotaFiscal>\n                            <nomePkcs7>WBADP00010711758.p7s</nomePkcs7>\n                            <chaveNfe>11131050414147000104550010222013831632313666</chaveNfe>\n                            <sacado>\n                                <nome>RODRIGO LIMA</nome>\n                                <cpf>04669310348</cpf>\n                                <endereco>RUA TESTE TESTE teste teste ts 01323001</endereco>\n                                <numero/>\n                                <email>nao informado</email>\n                                <tipo>CPF</tipo>\n                                <partes/>\n                            </sacado>\n                            <comCoobrigacao>false</comCoobrigacao>\n                        </titulo>\n                    </titulos>\n                    <titulosRecompra/>\n                </cedente>\n            </retornoAquisicao>\n        </ns2:retorno>\n    </SOAP-ENV:Body>\n</SOAP-ENV:Envelope>\n",
+					"options": {
+						"raw": {
+							"language": "xml"
+						}
+					}
+				},
+				"url": {
+					"raw": ""
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "XML-gerado-F1-DEV-2",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n<SOAP-ENV:Envelope xmlns:SOAP-ENV=\"http://schemas.xmlsoap.org/soap/envelope/\">\n    <SOAP-ENV:Header/>\n    <SOAP-ENV:Body>\n        <ns2:retorno xmlns:ns2=\"http://webservices.portal.fidc.fromtis.com.br/\">\n            <retornoAquisicao id=\"155114\">\n                <retornoProcessamento>\n                    <status>00</status>\n                    <erros/>\n                </retornoProcessamento>\n                <operacao>\n                    <valorLiquido>315214.78</valorLiquido>\n                    <valorBruto>325082.03</valorBruto>\n                    <comAdiantamento>false</comAdiantamento>\n                    <termoCessao>WBATC00000578204.p7s</termoCessao>\n                    <valorRecompra>0.0</valorRecompra>\n                </operacao>\n                <custodiante>\n                    <nomeCustodiante>CUSTODIANTE BRITECH</nomeCustodiante>\n                    <cnpjCustodiante>22453264000133</cnpjCustodiante>\n                </custodiante>\n                <fundo>\n                    <cnpjFundo>10820882000195</cnpjFundo>\n                    <nomeFundo>FIDC TESTE</nomeFundo>\n                    <partes>\n                        <parte tipo=\"Individual\">\n                            <nome>Rodrigo Lima</nome>\n                            <cpf>04669310348</cpf>\n                            <email>rodrigo.silva@crdc.com.br</email>\n                            <papel>Representante</papel>\n                        </parte>\n                    </partes>\n                    <testemunhas/>\n                </fundo>\n                <consultoria>\n                    <nomeConsultoria>EC BANCO BZA FACTORING</nomeConsultoria>\n                    <cnpjConsultoria>96425574000180</cnpjConsultoria>\n                    <partes>\n                        <parte tipo=\"Individual\">\n                            <nome>Rodrigo Lima</nome>\n                            <cpf>04669310348</cpf>\n                            <email>rodrigo.silva@crdc.com.br</email>\n                            <papel>Representante</papel>\n                        </parte>\n                    </partes>\n                </consultoria>\n                <cedente>\n                    <cnpj>83967540000176</cnpj>\n                    <nome>CEDENTE TESTE PRODUCAO</nome>\n                    <endereco>Rua Maestro Cardim</endereco>\n                    <numero>1293</numero>\n                    <complemento>10 andar</complemento>\n                    <bairro>Bela Vista</bairro>\n                    <cidade>Sao Paulo</cidade>\n                    <uf>SP</uf>\n                    <cep>01323001</cep>\n                    <telefone>974137162</telefone>\n                    <inscricaoEstadual>isento</inscricaoEstadual>\n                    <inscricaoMunicipal>isento</inscricaoMunicipal>\n                    <partes/>\n                    <avalistas/>\n                    <titulos>\n                        <titulo tipo=\"Duplicata\">\n                            <numero>155114-1</numero>\n                            <numeroControleParticipante>19294 00 00 00002</numeroControleParticipante>\n                            <dataDeEmissaoDuplicata>2024-01-19T00:00:00.000-03:00</dataDeEmissaoDuplicata>\n                            <dataDeVencimentoDuplicata>2024-02-28T00:00:00.000-03:00</dataDeVencimentoDuplicata>\n                            <valorBruto>325082.03</valorBruto>\n                            <valorLiquido>315214.78</valorLiquido>\n                            <numeroDaNotaFiscal>22201383</numeroDaNotaFiscal>\n                            <serieDaNotaFiscal>001</serieDaNotaFiscal>\n                            <nomePkcs7>WBADP00010711759.p7s</nomePkcs7>\n                            <chaveNfe>11131050414147000104550010222013831632313666</chaveNfe>\n                            <sacado>\n                                <nome>RODRIGO LIMA</nome>\n                                <cpf>04669310348</cpf>\n                                <endereco>RUA TESTE TESTE teste teste ts 01323001</endereco>\n                                <numero/>\n                                <email>nao informado</email>\n                                <tipo>CPF</tipo>\n                                <partes/>\n                            </sacado>\n                            <comCoobrigacao>false</comCoobrigacao>\n                        </titulo>\n                    </titulos>\n                    <titulosRecompra/>\n                </cedente>\n            </retornoAquisicao>\n        </ns2:retorno>\n    </SOAP-ENV:Body>\n</SOAP-ENV:Envelope>\n",
+					"options": {
+						"raw": {
+							"language": "xml"
+						}
+					}
+				},
+				"url": {
+					"raw": ""
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "api-britech-test-SOAP",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"url\": \"https://qa-hm.britech.com.br/REC-LASTRO-API/soap/IntegracaoCertificadora.asmx?wsdl=null\",\n    \"namespace\": \"\",\n    \"serviceName\":\"RetornoCertificadoDigital\",\n    \"portName\": \"RetornoCertificadoDigitalPort\",\n    \"action\": null,\n    \"username\": null,\n    \"password\": null,\n    \"httpHeaders\": {\n        \"Username\": \"lastroWS\",\n        \"Password\": \"lastroWS@250123\",\n        \"Content-type\": \"text/xml; charset=utf-8\"\n    },\n    \"xmlBody\": \"<?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\" standalone=\\\"yes\\\"?><ns2:retorno xmlns:ns2=\\\"http://webservices.portal.fidc.fromtis.com.br/\\\"><retornoAquisicao id=\\\"155108\\\"><retornoProcessamento><status>00</status><erros/></retornoProcessamento><operacao><valorLiquido>315214.78</valorLiquido><valorBruto>325082.03</valorBruto><comAdiantamento>false</comAdiantamento><termoCessao>WBATC00000578188.p7s</termoCessao><valorRecompra>0.0</valorRecompra></operacao><custodiante><nomeCustodiante>CUSTODIANTE BRITECH</nomeCustodiante><cnpjCustodiante>22453264000133</cnpjCustodiante></custodiante><fundo><cnpjFundo>10820882000195</cnpjFundo><nomeFundo>FIDC TESTE</nomeFundo><partes><parte tipo=\\\"Individual\\\"><nome>Rodrigo Lima</nome><cpf>82192419007</cpf><email>rodrigo.silva@crdc.com.br</email><papel>Representante</papel></parte></partes><testemunhas/></fundo><consultoria><nomeConsultoria>EC BANCO BZA FACTORING</nomeConsultoria><cnpjConsultoria>96425574000180</cnpjConsultoria><partes><parte tipo=\\\"Individual\\\"><nome>Rodrigo Lima</nome><cpf>82192419007</cpf><email>rodrigo.silva@crdc.com.br</email><papel>Representante</papel></parte></partes></consultoria><cedente><cnpj>83967540000176</cnpj><nome>CEDENTE TESTE PRODUCAO</nome><endereco>Rua Maestro Cardim</endereco><numero>1293</numero><complemento>10 andar</complemento><bairro>Bela Vista</bairro><cidade>Sao Paulo</cidade><uf>SP</uf><cep>01323001</cep><telefone>974137162</telefone><inscricaoEstadual>isento</inscricaoEstadual><inscricaoMunicipal>isento</inscricaoMunicipal><partes/><avalistas/><titulos><titulo tipo=\\\"Duplicata\\\"><numero>155108-1</numero><numeroControleParticipante>19294 00 00 00002</numeroControleParticipante><dataDeEmissaoDuplicata>2024-01-19T00:00:00.000-03:00</dataDeEmissaoDuplicata><dataDeVencimentoDuplicata>2024-02-28T00:00:00.000-03:00</dataDeVencimentoDuplicata><valorBruto>325082.03</valorBruto><valorLiquido>315214.78</valorLiquido><numeroDaNotaFiscal>22201383</numeroDaNotaFiscal><serieDaNotaFiscal>001</serieDaNotaFiscal><nomePkcs7>WBADP00010711733.p7s</nomePkcs7><chaveNfe>11131050414147000104550010222013831632313666</chaveNfe><sacado><nome>RODRIGO LIMA</nome><cpf>82192419007</cpf><endereco>RUA TESTE TESTE teste teste ts 01323001</endereco><numero></numero><email>nao informado</email><tipo>CPF</tipo><partes/></sacado><comCoobrigacao>false</comCoobrigacao></titulo></titulos><titulosRecompra/></cedente></retornoAquisicao></ns2:retorno>\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8081/api/retorno/operacao/soap",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8081",
+					"path": [
+						"api",
+						"retorno",
+						"operacao",
+						"soap"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "api-request-REST-TO-SOAP-V1",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"url\": \"https://qa-hm.britech.com.br/REC-LASTRO-API/soap/IntegracaoCertificadora.asmx?wsdl\",\n    \"action\": \"http://webservices.portal.fidc.fromtis.com.br/retorno\",\n    \"portName\": \"RetornoCertificacaoDigitalPort\",\n    \"serviceName\": \"IntegracaoCertificadoraSoap\",\n    \"username\": \"lastroWS\",\n    \"password\": \"lastroWS@250123\",\n    \"retorno\":  {\n    \"retornoAquisicao\": {\n        \"retornoProcessamento\": {\n            \"status\": \"00\",\n            \"erros\": {\n                \"erro\": []\n            }\n        },\n        \"operacao\": {\n            \"valorLiquido\": 315214.78,\n            \"valorBruto\": 325082.03,\n            \"comAdiantamento\": false,\n            \"termoCessao\": \"WBATC00000578208.p7s\",\n            \"valorRecompra\": 0.0,\n            \"taxaCessaoMes\": null\n        },\n        \"custodiante\": {\n            \"nomeCustodiante\": \"CUSTODIANTE BRITECH\",\n            \"cnpjCustodiante\": \"22453264000133\"\n        },\n        \"fundo\": {\n            \"cnpjFundo\": \"10820882000195\",\n            \"nomeFundo\": \"FIDC TESTE\",\n            \"partes\": {\n                \"parte\": [\n                    {\n                        \"nome\": \"Rodrigo Lima\",\n                        \"cpf\": \"31668813017\",\n                        \"email\": \"rodrigo.silva@crdc.com.br\",\n                        \"papel\": \"Representante\",\n                        \"tipo\": \"INDIVIDUAL\"\n                    }\n                ]\n            },\n            \"testemunhas\": {\n                \"testemunha\": []\n            }\n        },\n        \"consultoria\": {\n            \"nomeConsultoria\": \"EC BANCO BZA FACTORING\",\n            \"cnpjConsultoria\": \"96425574000180\",\n            \"partes\": {\n                \"parte\": [\n                    {\n                        \"nome\": \"Rodrigo Lima\",\n                        \"cpf\": \"31668813017\",\n                        \"email\": \"rodrigo.silva@crdc.com.br\",\n                        \"papel\": \"Representante\",\n                        \"tipo\": \"INDIVIDUAL\"\n                    }\n                ]\n            }\n        },\n        \"cedente\": {\n            \"cnpj\": \"83967540000176\",\n            \"nome\": \"CEDENTE TESTE PRODUCAO\",\n            \"endereco\": \"Rua Maestro Cardim\",\n            \"numero\": \"1293\",\n            \"complemento\": \"10 andar\",\n            \"bairro\": \"Bela Vista\",\n            \"cidade\": \"Sao Paulo\",\n            \"uf\": \"SP\",\n            \"cep\": \"01323001\",\n            \"telefone\": \"974137162\",\n            \"inscricaoEstadual\": \"isento\",\n            \"inscricaoMunicipal\": \"isento\",\n            \"banco\": null,\n            \"nomeBanco\": null,\n            \"agencia\": null,\n            \"conta\": null,\n            \"cnpjContaCorrente\": null,\n            \"ramoAtividade\": null,\n            \"partes\": {\n                \"parte\": []\n            },\n            \"avalistas\": {\n                \"avalista\": []\n            },\n            \"titulos\": {\n                \"titulo\": [\n                    {\n                        \"numero\": \"155115-1\",\n                        \"numeroControleParticipante\": \"19294 00 00 00002\",\n                        \"dataDeEmissaoDuplicata\": 1705622400000,\n                        \"dataDeVencimentoDuplicata\": 1709078400000,\n                        \"valorBruto\": 325082.03,\n                        \"valorLiquido\": 315214.78,\n                        \"numeroDaNotaFiscal\": \"22201383\",\n                        \"serieDaNotaFiscal\": \"001\",\n                        \"nomePkcs7\": \"WBADP00010711761.p7s\",\n                        \"chaveNfe\": \"11131050414147000104550010222013831632313666\",\n                        \"sacado\": {\n                            \"nome\": \"RODRIGO LIMA\",\n                            \"cpf\": \"31668813017\",\n                            \"endereco\": \"RUA TESTE TESTE teste teste ts 01323001\",\n                            \"numero\": \"\",\n                            \"complemento\": null,\n                            \"email\": \"nao informado\",\n                            \"tipo\": \"CPF\",\n                            \"partes\": {\n                                \"parte\": []\n                            }\n                        },\n                        \"comCoobrigacao\": false,\n                        \"tipo\": \"DUPLICATA\"\n                    }\n                ]\n            },\n            \"titulosRecompra\": {\n                \"titulo\": []\n            }\n        },\n        \"id\": 155115,\n        \"prorrogacaoVencimento\": null\n    }\n  }\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/envio/retorno/operacao/soap",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"envio",
+						"retorno",
+						"operacao",
+						"soap"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "api-teste-type-XML",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "text/xml; charset=utf-8"
+					},
+					{
+						"key": "Username",
+						"value": "lastroWS"
+					},
+					{
+						"key": "Password",
+						"value": "lastroWS@250123"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n<SOAP-ENV:Envelope xmlns:SOAP-ENV=\"http://schemas.xmlsoap.org/soap/envelope/\">\n    <SOAP-ENV:Header/>\n    <SOAP-ENV:Body>\n        <ns2:retorno xmlns:ns2=\"http://webservices.portal.fidc.fromtis.com.br/\">\n            <retornoAquisicao id=\"155113\">\n                <retornoProcessamento>\n                    <status>00</status>\n                    <erros/>\n                </retornoProcessamento>\n                <operacao>\n                    <valorLiquido>315214.78</valorLiquido>\n                    <valorBruto>325082.03</valorBruto>\n                    <comAdiantamento>false</comAdiantamento>\n                    <termoCessao>WBATC00000578202.p7s</termoCessao>\n                    <valorRecompra>0.0</valorRecompra>\n                </operacao>\n                <custodiante>\n                    <nomeCustodiante>CUSTODIANTE BRITECH</nomeCustodiante>\n                    <cnpjCustodiante>22453264000133</cnpjCustodiante>\n                </custodiante>\n                <fundo>\n                    <cnpjFundo>10820882000195</cnpjFundo>\n                    <nomeFundo>FIDC TESTE</nomeFundo>\n                    <partes>\n                        <parte tipo=\"Individual\">\n                            <nome>Rodrigo Lima</nome>\n                            <cpf>04669310348</cpf>\n                            <email>rodrigo.silva@crdc.com.br</email>\n                            <papel>Representante</papel>\n                        </parte>\n                    </partes>\n                    <testemunhas/>\n                </fundo>\n                <consultoria>\n                    <nomeConsultoria>EC BANCO BZA FACTORING</nomeConsultoria>\n                    <cnpjConsultoria>96425574000180</cnpjConsultoria>\n                    <partes>\n                        <parte tipo=\"Individual\">\n                            <nome>Rodrigo Lima</nome>\n                            <cpf>04669310348</cpf>\n                            <email>rodrigo.silva@crdc.com.br</email>\n                            <papel>Representante</papel>\n                        </parte>\n                    </partes>\n                </consultoria>\n                <cedente>\n                    <cnpj>83967540000176</cnpj>\n                    <nome>CEDENTE TESTE PRODUCAO</nome>\n                    <endereco>Rua Maestro Cardim</endereco>\n                    <numero>1293</numero>\n                    <complemento>10 andar</complemento>\n                    <bairro>Bela Vista</bairro>\n                    <cidade>Sao Paulo</cidade>\n                    <uf>SP</uf>\n                    <cep>01323001</cep>\n                    <telefone>974137162</telefone>\n                    <inscricaoEstadual>isento</inscricaoEstadual>\n                    <inscricaoMunicipal>isento</inscricaoMunicipal>\n                    <partes/>\n                    <avalistas/>\n                    <titulos>\n                        <titulo tipo=\"Duplicata\">\n                            <numero>155113-1</numero>\n                            <numeroControleParticipante>19294 00 00 00002</numeroControleParticipante>\n                            <dataDeEmissaoDuplicata>2024-01-19T00:00:00.000-03:00</dataDeEmissaoDuplicata>\n                            <dataDeVencimentoDuplicata>2024-02-28T00:00:00.000-03:00</dataDeVencimentoDuplicata>\n                            <valorBruto>325082.03</valorBruto>\n                            <valorLiquido>315214.78</valorLiquido>\n                            <numeroDaNotaFiscal>22201383</numeroDaNotaFiscal>\n                            <serieDaNotaFiscal>001</serieDaNotaFiscal>\n                            <nomePkcs7>WBADP00010711758.p7s</nomePkcs7>\n                            <chaveNfe>11131050414147000104550010222013831632313666</chaveNfe>\n                            <sacado>\n                                <nome>RODRIGO LIMA</nome>\n                                <cpf>04669310348</cpf>\n                                <endereco>RUA TESTE TESTE teste teste ts 01323001</endereco>\n                                <numero/>\n                                <email>nao informado</email>\n                                <tipo>CPF</tipo>\n                                <partes/>\n                            </sacado>\n                            <comCoobrigacao>false</comCoobrigacao>\n                        </titulo>\n                    </titulos>\n                    <titulosRecompra/>\n                </cedente>\n            </retornoAquisicao>\n        </ns2:retorno>\n    </SOAP-ENV:Body>\n</SOAP-ENV:Envelope>",
+					"options": {
+						"raw": {
+							"language": "xml"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/retorno/operacao/rest?url=https://qa-hm.britech.com.br/REC-LASTRO-API/soap/IntegracaoCertificadora.asmx?wsdl=null",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"retorno",
+						"operacao",
+						"rest"
+					],
+					"query": [
+						{
+							"key": "url",
+							"value": "https://qa-hm.britech.com.br/REC-LASTRO-API/soap/IntegracaoCertificadora.asmx?wsdl=null"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "api-teste-type-XML-2",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "text/xml; charset=utf-8"
+					},
+					{
+						"key": "Username",
+						"value": "lastroWS"
+					},
+					{
+						"key": "Password",
+						"value": "lastroWS@250123"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n    <soap:Header/>\n    <soap:Body>\n        <retorno xmlns=\"http://webservices.portal.fidc.fromtis.com.br/\">\n            <retornoAquisicao id=\"2301\">\n                <retornoProcessamento>\n                    <status>00</status>\n                    <erros/>\n                </retornoProcessamento>\n                <operacao>\n                    <valorLiquido>2927.51</valorLiquido>\n                    <valorBruto>4691.4</valorBruto>\n                    <comAdiantamento>false</comAdiantamento>\n                    <termoCessao>WBATC00000563532.p7s</termoCessao>\n                    <valorRecompra>0.0</valorRecompra>\n                </operacao>\n                <custodiante>\n                    <nomeCustodiante>LASTRO RDV DISTRIBUIDORA DE TITULOS E VALORES MOBILARIOS LTDA</nomeCustodiante>\n                    <cnpjCustodiante>71590442000183</cnpjCustodiante>\n                </custodiante>\n                <fundo>\n                    <cnpjFundo>43076509000120</cnpjFundo>\n                    <nomeFundo>CERTO - FUNDO DE INVESTIMENTO EM DIREITOS CREDITORIOS</nomeFundo>\n                    <partes>\n                        <parte tipo=\"Conjunto\">\n                            <nome>Adriana Hernandes</nome>\n                            <cpf>34402719860</cpf>\n                            <email>teste@gmail.com</email>\n                            <papel>Representante</papel>\n                        </parte>\n                    </partes>\n                    <testemunhas/>\n                </fundo>\n                <consultoria>\n                    <nomeConsultoria>PROVER PROMOÇÃO DE VENDAS DE INSTITUIÇÃO DE PAGAMENTO</nomeConsultoria>\n                    <cnpjConsultoria>20308187000100</cnpjConsultoria>\n                    <partes>\n                        <parte tipo=\"Individual\">\n                            <nome>ALBERICO RODRIGUES DA SILVA</nome>\n                            <cpf>34402719860</cpf>\n                            <email>teste@gmail.com</email>\n                            <papel>Representante</papel>\n                        </parte>\n                    </partes>\n                </consultoria>\n                <cedente>\n                    <cnpj>50032584000155</cnpj>\n                    <nome>LOAN BRASIL</nome>\n                    <endereco>RUA 24 DE MAIO</endereco>\n                    <numero>399</numero>\n                    <complemento/>\n                    <bairro/>\n                    <cidade>MANAUS</cidade>\n                    <uf/>\n                    <cep>69010080</cep>\n                    <telefone/>\n                    <inscricaoEstadual/>\n                    <inscricaoMunicipal>57629601</inscricaoMunicipal>\n                    <partes/>\n                    <avalistas/>\n                    <titulos>\n                        <titulo tipo=\"Contrato\">\n                            <numero>5002520001</numero>\n                            <numeroControleParticipante>5002520001 </numeroControleParticipante>\n                            <dataDeEmissaoDuplicata>2025-07-31T00:00:00.000-03:00</dataDeEmissaoDuplicata>\n                            <dataDeVencimentoDuplicata>2025-09-10T03:00:00.000-03:00</dataDeVencimentoDuplicata>\n                            <valorBruto>390.95</valorBruto>\n                            <valorLiquido>243.96</valorLiquido>\n                            <numeroDaNotaFiscal/>\n                            <serieDaNotaFiscal/>\n                            <nomePkcs7/>\n                            <chaveNfe/>\n                            <sacado>\n                                <nome>MARILDA NEVES DA COSTA</nome>\n                                <cpf>63129884220</cpf>\n                                <endereco>RUA FRANCISCO BEZERRA FILHO, 1534 MANACA 00000000</endereco>\n                                <numero/>\n                                <email>nao informado</email>\n                                <tipo>CPF</tipo>\n                                <partes/>\n                            </sacado>\n                            <comCoobrigacao>false</comCoobrigacao>\n                        </titulo>\n                    </titulos>\n                    <titulosRecompra/>\n                </cedente>\n            </retornoAquisicao>\n        </retorno>\n    </soap:Body>\n</soap:Envelope>",
+					"options": {
+						"raw": {
+							"language": "xml"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/retorno/operacao/v2/rest?url=https://qa-hm.britech.com.br/REC-LASTRO-API/soap/IntegracaoCertificadora.asmx?wsdl=null",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"retorno",
+						"operacao",
+						"v2",
+						"rest"
+					],
+					"query": [
+						{
+							"key": "url",
+							"value": "https://qa-hm.britech.com.br/REC-LASTRO-API/soap/IntegracaoCertificadora.asmx?wsdl=null"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "[DEV] ENVIO RETORNO API - BRITECH",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"url\": \"https://qa-hm.britech.com.br/REC-LASTRO-API/soap/IntegracaoCertificadora.asmx?wsdl\",\n    \"action\": \"http://webservices.portal.fidc.fromtis.com.br/retorno\",\n    \"portName\": \"RetornoCertificacaoDigitalPort\",\n    \"serviceName\": \"IntegracaoCertificadoraSoap\",\n    \"username\": \"lastroWS\",\n    \"password\": \"lastroWS@250123\",\n    \"retorno\":  {\n        \"retornoAquisicao\": {\n            \"retornoProcessamento\": {\n                \"status\": \"00\",\n                \"erros\": {\n                    \"erro\": []\n                }\n            },\n            \"operacao\": {\n                \"valorLiquido\": 315214.78,\n                \"valorBruto\": 325082.03,\n                \"comAdiantamento\": false,\n                \"termoCessao\": \"WBATC00000578208.p7s\",\n                \"valorRecompra\": 0.0,\n                \"taxaCessaoMes\": null\n            },\n            \"custodiante\": {\n                \"nomeCustodiante\": \"CUSTODIANTE BRITECH\",\n                \"cnpjCustodiante\": \"22453264000133\"\n            },\n            \"fundo\": {\n                \"cnpjFundo\": \"10820882000195\",\n                \"nomeFundo\": \"FIDC TESTE\",\n                \"partes\": {\n                    \"parte\": [\n                        {\n                            \"nome\": \"Rodrigo Lima\",\n                            \"cpf\": \"31668813017\",\n                            \"email\": \"rodrigo.silva@crdc.com.br\",\n                            \"papel\": \"Representante\",\n                            \"tipo\": \"INDIVIDUAL\"\n                        }\n                    ]\n                },\n                \"testemunhas\": {\n                    \"testemunha\": []\n                }\n            },\n            \"consultoria\": {\n                \"nomeConsultoria\": \"EC BANCO BZA FACTORING\",\n                \"cnpjConsultoria\": \"96425574000180\",\n                \"partes\": {\n                    \"parte\": [\n                        {\n                            \"nome\": \"Rodrigo Lima\",\n                            \"cpf\": \"31668813017\",\n                            \"email\": \"rodrigo.silva@crdc.com.br\",\n                            \"papel\": \"Representante\",\n                            \"tipo\": \"INDIVIDUAL\"\n                        }\n                    ]\n                }\n            },\n            \"cedente\": {\n                \"cnpj\": \"83967540000176\",\n                \"nome\": \"CEDENTE TESTE PRODUCAO\",\n                \"endereco\": \"Rua Maestro Cardim\",\n                \"numero\": \"1293\",\n                \"complemento\": \"10 andar\",\n                \"bairro\": \"Bela Vista\",\n                \"cidade\": \"Sao Paulo\",\n                \"uf\": \"SP\",\n                \"cep\": \"01323001\",\n                \"telefone\": \"974137162\",\n                \"inscricaoEstadual\": \"isento\",\n                \"inscricaoMunicipal\": \"isento\",\n                \"banco\": null,\n                \"nomeBanco\": null,\n                \"agencia\": null,\n                \"conta\": null,\n                \"cnpjContaCorrente\": null,\n                \"ramoAtividade\": null,\n                \"partes\": {\n                    \"parte\": []\n                },\n                \"avalistas\": {\n                    \"avalista\": []\n                },\n                \"titulos\": {\n                    \"titulo\": [\n                        {\n                            \"numero\": \"155115-1\",\n                            \"numeroControleParticipante\": \"19294 00 00 00002\",\n                            \"dataDeEmissaoDuplicata\": 1705622400000,\n                            \"dataDeVencimentoDuplicata\": 1709078400000,\n                            \"valorBruto\": 325082.03,\n                            \"valorLiquido\": 315214.78,\n                            \"numeroDaNotaFiscal\": \"22201383\",\n                            \"serieDaNotaFiscal\": \"001\",\n                            \"nomePkcs7\": \"WBADP00010711761.p7s\",\n                            \"chaveNfe\": \"11131050414147000104550010222013831632313666\",\n                            \"sacado\": {\n                                \"nome\": \"RODRIGO LIMA\",\n                                \"cpf\": \"31668813017\",\n                                \"endereco\": \"RUA TESTE TESTE teste teste ts 01323001\",\n                                \"numero\": \"\",\n                                \"complemento\": null,\n                                \"email\": \"nao informado\",\n                                \"tipo\": \"CPF\",\n                                \"partes\": {\n                                    \"parte\": []\n                                }\n                            },\n                            \"comCoobrigacao\": false,\n                            \"tipo\": \"DUPLICATA\"\n                        }\n                    ]\n                },\n                \"titulosRecompra\": {\n                    \"titulo\": []\n                }\n            },\n            \"id\": 155115,\n            \"prorrogacaoVencimento\": null\n        }\n   }\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://pl-notify-subscription-service.develop.formalizacao.crdc.me/api/envio/retorno/operacao/soap",
+					"protocol": "https",
+					"host": [
+						"pl-notify-subscription-service",
+						"develop",
+						"formalizacao",
+						"crdc",
+						"me"
+					],
+					"path": [
+						"api",
+						"envio",
+						"retorno",
+						"operacao",
+						"soap"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "[DEV] ENVIO RETORNO API - AUTO MOCK",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"url\": \"http://localhost:8080/services/retorno?wsdl\",\n    \"action\": \"http://webservices.portal.fidc.fromtis.com.br/retorno\",\n    \"portName\": \"RetornoCertificacaoDigitalPort\",\n    \"serviceName\": \"IntegracaoCertificadoraSoap\",\n    \"username\": null,\n    \"password\": null,\n    \"retorno\":  {\n        \"retornoAquisicao\": {\n            \"retornoProcessamento\": {\n                \"status\": \"00\",\n                \"erros\": {\n                    \"erro\": []\n                }\n            },\n            \"operacao\": {\n                \"valorLiquido\": 315214.78,\n                \"valorBruto\": 325082.03,\n                \"comAdiantamento\": false,\n                \"termoCessao\": \"WBATC00000578208.p7s\",\n                \"valorRecompra\": 0.0,\n                \"taxaCessaoMes\": null\n            },\n            \"custodiante\": {\n                \"nomeCustodiante\": \"CUSTODIANTE BRITECH\",\n                \"cnpjCustodiante\": \"22453264000133\"\n            },\n            \"fundo\": {\n                \"cnpjFundo\": \"10820882000195\",\n                \"nomeFundo\": \"FIDC TESTE\",\n                \"partes\": {\n                    \"parte\": [\n                        {\n                            \"nome\": \"Rodrigo Lima\",\n                            \"cpf\": \"31668813017\",\n                            \"email\": \"rodrigo.silva@crdc.com.br\",\n                            \"papel\": \"Representante\",\n                            \"tipo\": \"INDIVIDUAL\"\n                        }\n                    ]\n                },\n                \"testemunhas\": {\n                    \"testemunha\": []\n                }\n            },\n            \"consultoria\": {\n                \"nomeConsultoria\": \"EC BANCO BZA FACTORING\",\n                \"cnpjConsultoria\": \"96425574000180\",\n                \"partes\": {\n                    \"parte\": [\n                        {\n                            \"nome\": \"Rodrigo Lima\",\n                            \"cpf\": \"31668813017\",\n                            \"email\": \"rodrigo.silva@crdc.com.br\",\n                            \"papel\": \"Representante\",\n                            \"tipo\": \"INDIVIDUAL\"\n                        }\n                    ]\n                }\n            },\n            \"cedente\": {\n                \"cnpj\": \"83967540000176\",\n                \"nome\": \"CEDENTE TESTE PRODUCAO\",\n                \"endereco\": \"Rua Maestro Cardim\",\n                \"numero\": \"1293\",\n                \"complemento\": \"10 andar\",\n                \"bairro\": \"Bela Vista\",\n                \"cidade\": \"Sao Paulo\",\n                \"uf\": \"SP\",\n                \"cep\": \"01323001\",\n                \"telefone\": \"974137162\",\n                \"inscricaoEstadual\": \"isento\",\n                \"inscricaoMunicipal\": \"isento\",\n                \"banco\": null,\n                \"nomeBanco\": null,\n                \"agencia\": null,\n                \"conta\": null,\n                \"cnpjContaCorrente\": null,\n                \"ramoAtividade\": null,\n                \"partes\": {\n                    \"parte\": []\n                },\n                \"avalistas\": {\n                    \"avalista\": []\n                },\n                \"titulos\": {\n                    \"titulo\": [\n                        {\n                            \"numero\": \"155115-1\",\n                            \"numeroControleParticipante\": \"19294 00 00 00002\",\n                            \"dataDeEmissaoDuplicata\": 1705622400000,\n                            \"dataDeVencimentoDuplicata\": 1709078400000,\n                            \"valorBruto\": 325082.03,\n                            \"valorLiquido\": 315214.78,\n                            \"numeroDaNotaFiscal\": \"22201383\",\n                            \"serieDaNotaFiscal\": \"001\",\n                            \"nomePkcs7\": \"WBADP00010711761.p7s\",\n                            \"chaveNfe\": \"11131050414147000104550010222013831632313666\",\n                            \"sacado\": {\n                                \"nome\": \"RODRIGO LIMA\",\n                                \"cpf\": \"31668813017\",\n                                \"endereco\": \"RUA TESTE TESTE teste teste ts 01323001\",\n                                \"numero\": \"\",\n                                \"complemento\": null,\n                                \"email\": \"nao informado\",\n                                \"tipo\": \"CPF\",\n                                \"partes\": {\n                                    \"parte\": []\n                                }\n                            },\n                            \"comCoobrigacao\": false,\n                            \"tipo\": \"DUPLICATA\"\n                        }\n                    ]\n                },\n                \"titulosRecompra\": {\n                    \"titulo\": []\n                }\n            },\n            \"id\": 155100,\n            \"prorrogacaoVencimento\": null\n        }\n   }\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://pl-notify-subscription-service.develop.formalizacao.crdc.me/api/envio/retorno/operacao/soap",
+					"protocol": "https",
+					"host": [
+						"pl-notify-subscription-service",
+						"develop",
+						"formalizacao",
+						"crdc",
+						"me"
+					],
+					"path": [
+						"api",
+						"envio",
+						"retorno",
+						"operacao",
+						"soap"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
